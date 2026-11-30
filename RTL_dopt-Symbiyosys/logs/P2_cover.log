@@ -1,0 +1,69 @@
+SBY  4:33:51 [run_cover] Removing directory 'D:\Columbia\6863 Formal Verification\交付_2026-11-30\03_复现审计\runs\P2_cover\run_cover'.
+SBY  4:33:51 [run_cover] Copy 'D:\Columbia\6863 Formal Verification\交付_2026-11-30\03_复现审计\runs\P2_cover\..\..\src\control_unit.v' to 'D:\Columbia\6863 Formal Verification\交付_2026-11-30\03_复现审计\runs\P2_cover\run_cover\src\control_unit.v'.
+SBY  4:33:51 [run_cover] Copy 'D:\Columbia\6863 Formal Verification\交付_2026-11-30\03_复现审计\runs\P2_cover\..\..\src\control_unit_base.v' to 'D:\Columbia\6863 Formal Verification\交付_2026-11-30\03_复现审计\runs\P2_cover\run_cover\src\control_unit_base.v'.
+SBY  4:33:51 [run_cover] Copy 'D:\Columbia\6863 Formal Verification\交付_2026-11-30\03_复现审计\runs\P2_cover\..\..\src\dotp_events.svh' to 'D:\Columbia\6863 Formal Verification\交付_2026-11-30\03_复现审计\runs\P2_cover\run_cover\src\dotp_events.svh'.
+SBY  4:33:51 [run_cover] Copy 'D:\Columbia\6863 Formal Verification\交付_2026-11-30\03_复现审计\runs\P2_cover\..\..\src\p2_audit_miter.sv' to 'D:\Columbia\6863 Formal Verification\交付_2026-11-30\03_复现审计\runs\P2_cover\run_cover\src\p2_audit_miter.sv'.
+SBY  4:33:51 [run_cover] engine_0: smtbmc bitwuzla
+SBY  4:33:51 [run_cover] base: starting process "cd run_cover/src& yosys -ql ../model/design.log ../model/design.ys"
+SBY  4:33:51 [run_cover] base: finished (returncode=0)
+SBY  4:33:51 [run_cover] prep: starting process "cd run_cover/model& yosys -ql design_prep.log design_prep.ys"
+SBY  4:33:52 [run_cover] prep: finished (returncode=0)
+SBY  4:33:52 [run_cover] smt2: starting process "cd run_cover/model& yosys -ql design_smt2.log design_smt2.ys"
+SBY  4:33:52 [run_cover] smt2: finished (returncode=0)
+SBY  4:33:52 [run_cover] engine_0: starting process "cd run_cover& yosys-smtbmc -s bitwuzla --presat --unroll -c --noprogress -t 1  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Reached cover statement in step 0 at p2_audit_miter: p2_audit_miter.sv:83.15-83.47 (_witness_.check_p2_audit_miter_sv_83_cover_149)
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace0.smtc
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Reached cover statement in step 0 at p2_audit_miter: p2_audit_miter.sv:82.15-82.47 (_witness_.check_p2_audit_miter_sv_82_cover_146)
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace1.vcd
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace1.smtc
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Reached cover statement in step 0 at p2_audit_miter: p2_audit_miter.sv:81.15-81.47 (_witness_.check_p2_audit_miter_sv_81_cover_143)
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace2.vcd
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace2_tb.v
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace2.smtc
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace2.yw
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Reached cover statement in step 0 at p2_audit_miter: p2_audit_miter.sv:80.15-80.40 (_witness_.check_p2_audit_miter_sv_80_cover_141)
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace3.vcd
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace3_tb.v
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace3.smtc
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace3.yw
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Reached cover statement in step 0 at p2_audit_miter: p2_audit_miter.sv:78.15-78.49 (_witness_.check_p2_audit_miter_sv_78_cover_120)
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace4.vcd
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace4_tb.v
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace4.smtc
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace4.yw
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Reached cover statement in step 0 at p2_audit_miter: p2_audit_miter.sv:79.15-79.40 (_witness_.check_p2_audit_miter_sv_79_cover_130)
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace5.vcd
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace5_tb.v
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace5.smtc
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace5.yw
+SBY  4:33:52 [run_cover] engine_0: ##   0:00:00  Status: passed
+SBY  4:33:52 [run_cover] engine_0: finished (returncode=0)
+SBY  4:33:52 [run_cover] engine_0: Status returned by engine: pass
+SBY  4:33:52 [run_cover] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  4:33:52 [run_cover] summary: Elapsed process time unvailable on Windows
+SBY  4:33:52 [run_cover] summary: engine_0 (smtbmc bitwuzla) returned pass
+SBY  4:33:52 [run_cover] summary: cover trace: run_cover\engine_0\trace0.vcd
+SBY  4:33:52 [run_cover] summary:   reached cover statement p2_audit_miter._witness_.check_p2_audit_miter_sv_83_cover_149 at p2_audit_miter.sv:83.15-83.47
+SBY  4:33:52 [run_cover] summary: cover trace: run_cover\engine_0\trace1.vcd
+SBY  4:33:52 [run_cover] summary:   reached cover statement p2_audit_miter._witness_.check_p2_audit_miter_sv_82_cover_146 at p2_audit_miter.sv:82.15-82.47
+SBY  4:33:52 [run_cover] summary: cover trace: run_cover\engine_0\trace2.vcd
+SBY  4:33:52 [run_cover] summary:   reached cover statement p2_audit_miter._witness_.check_p2_audit_miter_sv_81_cover_143 at p2_audit_miter.sv:81.15-81.47
+SBY  4:33:52 [run_cover] summary: cover trace: run_cover\engine_0\trace3.vcd
+SBY  4:33:52 [run_cover] summary:   reached cover statement p2_audit_miter._witness_.check_p2_audit_miter_sv_80_cover_141 at p2_audit_miter.sv:80.15-80.40
+SBY  4:33:52 [run_cover] summary: cover trace: run_cover\engine_0\trace4.vcd
+SBY  4:33:52 [run_cover] summary:   reached cover statement p2_audit_miter._witness_.check_p2_audit_miter_sv_78_cover_120 at p2_audit_miter.sv:78.15-78.49
+SBY  4:33:52 [run_cover] summary: and 1 further trace
+SBY  4:33:52 [run_cover] summary: see run_cover/PASS for a complete summary
+SBY  4:33:52 [run_cover] DONE (PASS, rc=0)

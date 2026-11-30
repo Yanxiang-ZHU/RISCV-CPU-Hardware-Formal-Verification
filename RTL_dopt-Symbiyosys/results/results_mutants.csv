@@ -1,0 +1,13 @@
+mutant,module,change,expected_class,formal,failing_property,cex_step,seconds,sim,sim_detail,src_sha256,log
+A1_zero_ext,alu,sign extension replaced by zero extension,real,FAIL,p1_miter.v:41.15-41.29,0,0.6,detected,10 errors,277c60b93d13d3d5,logs/MUT_A1_zero_ext.log
+A2_acc_dropped,alu,accumulator dropped,real,FAIL,p1_miter.v:41.15-41.29,0,0.6,detected,9 errors,855970144d7e44dc,logs/MUT_A2_acc_dropped.log
+A3_lane_shift,alu,lane pairing shifted x[i]*y[i+1],real,FAIL,p1_miter.v:41.15-41.29,0,0.6,detected,10 errors,c86b2c606f59e9ab,logs/MUT_A3_lane_shift.log
+A4_trunc24,alu,adder tree truncated to 24 bits,equivalent,PASS,,,0.8,pass,,867f969904ecbb34,logs/MUT_A4_trunc24.log
+A5_trunc16,alu,adder tree truncated to 16 bits,real,FAIL,p1_miter.v:41.15-41.29,0,0.8,pass,,021f00c494f4ca53,logs/MUT_A5_trunc16.log
+A6_swap_xy,alu,operand order swapped inside each product,equivalent,PASS,,,0.8,pass,,09b96ef058b9081d,logs/MUT_A6_swap_xy.log
+A7_unsigned_mul,alu,products taken as unsigned bytes,real,FAIL,p1_miter.v:41.15-41.29,0,0.6,detected,10 errors,4a3524c2f855f224,logs/MUT_A7_unsigned_mul.log
+C1_alu_src,cu,decode sets alu_src = 1,real,FAIL,p2_a5_bad_funct7,0,0.6,detected,10 errors,efc0d362491cb39b,logs/MUT_C1_alu_src.log
+C2_no_writeback,cu,decode drops reg_write,real,FAIL,p2_a3_legal_tuple,0,0.6,detected,3 errors,c1a28e0f4482a6af,logs/MUT_C2_no_writeback.log
+C3_illegal_wb,cu,default case asserts reg_write,real,FAIL,p2_a5_bad_funct7,0,0.6,pass,,a23289723742e591,logs/MUT_C3_illegal_wb.log
+C4_rs_swap,cu,rs1/rs2 taken from the wrong bits,real,FAIL,p2_a5_bad_funct7,0,0.6,pass,,af8ac573ef715cae,logs/MUT_C4_rs_swap.log
+C5_spurious_load,cu,decode sets mem_read,real,FAIL,p2_a5_bad_funct7,0,0.6,pass,,a6729c5f4a65e142,logs/MUT_C5_spurious_load.log

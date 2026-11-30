@@ -1,0 +1,27 @@
+--- control_unit.v (pre-fix, opcode only)
++++ control_unit.v (current, +funct3 guard)
+@@ -223,12 +223,18 @@
+             // rd is both source (accumulator) and destination: this is a read-modify-write
+             // instruction, and the accumulator operand is carried on a separate path.
+             7'b0001011: begin
+-                reg_write = 1;
+-                alu_src   = 0;
+-                alu_op    = 5'b10010;
+-                rs1       = instr[19:15];
+-                rs2       = instr[24:20];
+-                rd        = instr[11:7];
++                // Format-level check: the specification fixes funct3 = 3'b000.
++                // Without this guard the decoder keys on the opcode alone, so
++                // every one of the 8 custom-0 funct3 values decodes as DOTP.
++                // Property p2_decode/SPEC_FUNCT3 found that (CEX: 0x4200500B).
++                if (instr[14:12] == 3'b000) begin
++                    reg_write = 1;
++                    alu_src   = 0;
++                    alu_op    = 5'b10010;
++                    rs1       = instr[19:15];
++                    rs2       = instr[24:20];
++                    rd        = instr[11:7];
++                end
+             end
+             default: begin
+                 reg_write  = 0;

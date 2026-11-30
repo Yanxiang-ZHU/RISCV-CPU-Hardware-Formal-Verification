@@ -1,0 +1,8 @@
+label,p2_a1,p2_a2,p2_a3,p2_a4,p2_a5
+baseline_prefix,PASS,PASS,PASS,FAIL,FAIL
+baseline_current,PASS,PASS,PASS,PASS,FAIL
+C1_alu_src,PASS,PASS,FAIL,PASS,FAIL
+C2_no_writeback,PASS,PASS,FAIL,PASS,PASS
+C3_illegal_wb,FAIL,FAIL,PASS,PASS,FAIL
+C4_rs_swap,PASS,PASS,FAIL,PASS,FAIL
+C5_spurious_load,PASS,PASS,FAIL,PASS,FAIL

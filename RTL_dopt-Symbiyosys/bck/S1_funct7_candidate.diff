@@ -1,0 +1,23 @@
+--- control_unit.v (current, +funct3)
++++ control_unit_fullcand.v (proposed, +funct7)
+@@ -1,6 +1,6 @@
+ // Control Unit for RISC-V Processor. This module generates control signals based on the opcode and funct3/funct7 fields of the instruction. It determines whether to write to registers, read from memory, perform ALU operations, etc.
+ 
+-module control_unit(
++module control_unit_fullcand(
+         input  [31:0] instr,       // instruction input
+         output reg reg_write,       // write register or not
+         output reg alu_src,         // have immediate operand or not
+@@ -227,7 +227,11 @@
+                 // Without this guard the decoder keys on the opcode alone, so
+                 // every one of the 8 custom-0 funct3 values decodes as DOTP.
+                 // Property p2_decode/SPEC_FUNCT3 found that (CEX: 0x4200500B).
+-                if (instr[14:12] == 3'b000) begin
++                // CANDIDATE full-encoding fix: the submitted proposal specifies
++                // funct3 = 000 AND funct7 = 0000000. The funct3 guard alone still
++                // accepts 128 distinct funct7 values. Counterexample for the missing
++                // half of the contract: 0x0200008B (funct3 = 000, funct7 = 0000001).
++                if ((instr[14:12] == 3'b000) && (instr[31:25] == 7'b0000000)) begin
+                     reg_write = 1;
+                     alu_src   = 0;
+                     alu_op    = 5'b10010;

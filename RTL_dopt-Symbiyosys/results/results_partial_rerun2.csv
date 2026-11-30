@@ -1,0 +1,15 @@
+experiment,title,mode,depth,defines,verdict,failing_property,cex_depth,covers_reached,covers_unreached,witness,seconds,src_hashes,vcd,log
+P1_prove,"P1 arithmetic equivalence, 2^96 operand triples",bmc,1,-,PASS,,,0,,,0.8,alu.v=9464bd46a29ff3f8;golden_dotp.v=a359b45609fde765;p1_miter.v=5cf8e31f3dc52853,,logs/P1_prove.log
+P1_cover,P1 non-vacuity covers,cover,1,-,PASS,,,2,,,0.6,alu.v=9464bd46a29ff3f8;golden_dotp.v=a359b45609fde765;p1_miter.v=5cf8e31f3dc52853,runs/P1_cover/run_cover/engine_0/trace0.vcd,logs/P1_cover.log
+P2_prefix,"P2 contract + isolation, PRE-FIX decoder (opcode only)",bmc,1,-,FAIL,p2_a5_bad_funct7,0,0,,instr=0x0200000B,0.7,control_unit_prefix.v=5393022412ed0d44;control_unit_base.v=e8e212474d13fc7d;p2_audit_miter_prefix.sv=6a6f7ed178ba913c,runs/P2_prefix/run_prove/engine_0/trace.vcd,logs/P2_prefix.log
+P2_current,"P2 contract + isolation, CURRENT decoder (opcode + funct3)",bmc,1,-,FAIL,p2_a5_bad_funct7,0,0,,instr=0x0200000B,0.5,control_unit.v=701ada15cc1a4f9a;control_unit_base.v=e8e212474d13fc7d;p2_audit_miter.sv=1ddd314d34a6545c,runs/P2_current/run_prove/engine_0/trace.vcd,logs/P2_current.log
+P2_cover,P2 covers,cover,1,-,PASS,,,6,,,0.5,control_unit.v=701ada15cc1a4f9a;control_unit_base.v=e8e212474d13fc7d;p2_audit_miter.sv=1ddd314d34a6545c,runs/P2_cover/run_cover/engine_0/trace0.vcd,logs/P2_cover.log
+P3b_flush,P3b flushed DOTP cannot reach architectural state,bmc,10,-DS2_FIX,PASS,,,0,,,18.4,myCPU_p4.v=d2bd38feff3af4d1;p3b_top.sv=c03efa1e5200196a,,logs/P3b_flush.log
+P3b_cover,P3b covers,cover,10,-DS2_FIX,PASS,,,7,,,25.3,myCPU_p4.v=d2bd38feff3af4d1;p3b_top.sv=c03efa1e5200196a,runs/P3b_cover/run_cover/engine_0/trace0.vcd,logs/P3b_cover.log
+P3a_P4_orig,"P3a x0 + P4 operand matrix, RTL as-is (expect S2 failure)",bmc,10,-,FAIL,p3_p4_top.sv:144.87-145.86,5,0,,,22.6,myCPU_p4.v=d2bd38feff3af4d1;p3_p4_top.sv=a8368f5cdef3f0fd,runs/P3a_P4_orig/run_prove/engine_0/trace.vcd,logs/P3a_P4_orig.log
+P3a_P4_s2fix,"P3a x0 + P4 operand matrix, with S2_FIX",bmc,10,-DS2_FIX,PASS,,,0,,,21.0,myCPU_p4.v=d2bd38feff3af4d1;p3_p4_top.sv=a8368f5cdef3f0fd,,logs/P3a_P4_s2fix.log
+P3a_P4_cover,"P3a/P4 covers, with S2_FIX",cover,10,-DS2_FIX,PASS,,,11,,,62.4,myCPU_p4.v=d2bd38feff3af4d1;p3_p4_top.sv=a8368f5cdef3f0fd,runs/P3a_P4_cover/run_cover/engine_0/trace0.vcd,logs/P3a_P4_cover.log
+P4_acc_buggy,P4 accumulator forwarding removed (O2 witness),bmc,9,-DDOTP_NO_ACC_FWD -DCONCRETE_PROGRAM,FAIL,p4_top.sv:113.76-117.88,6,0,,,49.3,myCPU_p4.v=d2bd38feff3af4d1;p4_top.sv=de20fa6088706904,runs/P4_acc_buggy/run_prove/engine_0/trace.vcd,logs/P4_acc_buggy.log
+P4_acc_fixed,"P4 accumulator forwarding present, same program",bmc,9,-DCONCRETE_PROGRAM,PASS,,,0,,,15.0,myCPU_p4.v=d2bd38feff3af4d1;p4_top.sv=de20fa6088706904,,logs/P4_acc_fixed.log
+P5_prove,"P5 completion within 4 cycles, ghost monitor",bmc,14,-DS2_FIX,PASS,,,0,,,30.8,myCPU_p4.v=d2bd38feff3af4d1;p5_top.sv=3548bb85259aaab5,,logs/P5_prove.log
+P5_cover,"P5 covers: both clearing paths, age ladder",cover,14,-DS2_FIX,FAIL,,,6,55,,94.5,myCPU_p4.v=d2bd38feff3af4d1;p5_top.sv=3548bb85259aaab5,runs/P5_cover/run_cover/engine_0/trace0.vcd,logs/P5_cover.log

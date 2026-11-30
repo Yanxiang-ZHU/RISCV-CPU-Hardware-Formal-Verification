@@ -1,0 +1,27 @@
+experiment,scope,mode,depth,defines,verdict,failing_property,cex_step,covers_reached,covers_unreached,witness,seconds,sources,vcd,log,note
+P1_prove,core,bmc,1,-,PASS,,,0,,,0.8,alu.v=9464bd46a29ff3f8;golden_dotp.v=a359b45609fde765;p1_miter.v=5cf8e31f3dc52853,,logs/P1_prove.log,
+P1_cover,core,cover,1,-,PASS,,,2,,,0.6,alu.v=9464bd46a29ff3f8;golden_dotp.v=a359b45609fde765;p1_miter.v=5cf8e31f3dc52853,runs/P1_cover/run_cover/engine_0/trace0.vcd,logs/P1_cover.log,
+P2_prefix,core,bmc,1,-,FAIL,p2_a5_bad_funct7,0,0,,instr=0x0200000B,0.6,control_unit_prefix.v=5393022412ed0d44;control_unit_base.v=e8e212474d13fc7d;p2_audit_miter_prefix.sv=6a6f7ed178ba913c,runs/P2_prefix/run_prove/engine_0/trace.vcd,logs/P2_prefix.log,
+P2_current,core,bmc,1,-,FAIL,p2_a5_bad_funct7,0,0,,instr=0x0200000B,0.6,control_unit.v=701ada15cc1a4f9a;control_unit_base.v=e8e212474d13fc7d;p2_audit_miter.sv=1ddd314d34a6545c,runs/P2_current/run_prove/engine_0/trace.vcd,logs/P2_current.log,
+P2_cover,core,cover,1,-,PASS,,,6,,,0.6,control_unit.v=701ada15cc1a4f9a;control_unit_base.v=e8e212474d13fc7d;p2_audit_miter.sv=1ddd314d34a6545c,runs/P2_cover/run_cover/engine_0/trace0.vcd,logs/P2_cover.log,
+P3b_flush,core,bmc,10,-DS2_FIX,PASS,,,0,,,17.2,myCPU_p4.v=d2bd38feff3af4d1;p3b_top.sv=c03efa1e5200196a,,logs/P3b_flush.log,
+P3b_cover,core,cover,10,-DS2_FIX,PASS,,,7,,,24.4,myCPU_p4.v=d2bd38feff3af4d1;p3b_top.sv=c03efa1e5200196a,runs/P3b_cover/run_cover/engine_0/trace0.vcd,logs/P3b_cover.log,
+P3a_P4_orig,core,bmc,10,-,FAIL,p3_p4_top.sv:144.87-145.86,5,0,,,21.5,myCPU_p4.v=d2bd38feff3af4d1;p3_p4_top.sv=a8368f5cdef3f0fd,runs/P3a_P4_orig/run_prove/engine_0/trace.vcd,logs/P3a_P4_orig.log,
+P3a_P4_s2fix,core,bmc,10,-DS2_FIX,PASS,,,0,,,19.1,myCPU_p4.v=d2bd38feff3af4d1;p3_p4_top.sv=a8368f5cdef3f0fd,,logs/P3a_P4_s2fix.log,
+P3a_P4_cover,core,cover,10,-DS2_FIX,PASS,,,11,,,56.1,myCPU_p4.v=d2bd38feff3af4d1;p3_p4_top.sv=a8368f5cdef3f0fd,runs/P3a_P4_cover/run_cover/engine_0/trace0.vcd,logs/P3a_P4_cover.log,
+P4_acc_buggy,core,bmc,9,-DDOTP_NO_ACC_FWD -DCONCRETE_PROGRAM,FAIL,p4_top.sv:113.76-117.88,6,0,,,39.0,myCPU_p4.v=d2bd38feff3af4d1;p4_top.sv=de20fa6088706904,runs/P4_acc_buggy/run_prove/engine_0/trace.vcd,logs/P4_acc_buggy.log,
+P4_acc_fixed,core,bmc,9,-DCONCRETE_PROGRAM,PASS,,,0,,,14.4,myCPU_p4.v=d2bd38feff3af4d1;p4_top.sv=de20fa6088706904,,logs/P4_acc_fixed.log,
+P5_prove,core,bmc,14,-DS2_FIX,PASS,,,0,,,29.7,myCPU_p4.v=d2bd38feff3af4d1;p5_top.sv=3548bb85259aaab5,,logs/P5_prove.log,
+P5_cover,core,cover,14,-DS2_FIX,FAIL,,,6,55,,87.0,myCPU_p4.v=d2bd38feff3af4d1;p5_top.sv=3548bb85259aaab5,runs/P5_cover/run_cover/engine_0/trace0.vcd,logs/P5_cover.log,
+MUT_A1_zero_ext,mutation,bmc,1,-,FAIL,p1_miter.v:41.15-41.29,0,,,,0.6,alu=277c60b93d13d3d5,,logs/MUT_A1_zero_ext.log,
+MUT_A2_acc_dropped,mutation,bmc,1,-,FAIL,p1_miter.v:41.15-41.29,0,,,,0.6,alu=855970144d7e44dc,,logs/MUT_A2_acc_dropped.log,
+MUT_A3_lane_shift,mutation,bmc,1,-,FAIL,p1_miter.v:41.15-41.29,0,,,,0.6,alu=c86b2c606f59e9ab,,logs/MUT_A3_lane_shift.log,
+MUT_A4_trunc24,mutation,bmc,1,-,PASS,,,,,,0.8,alu=867f969904ecbb34,,logs/MUT_A4_trunc24.log,
+MUT_A5_trunc16,mutation,bmc,1,-,FAIL,p1_miter.v:41.15-41.29,0,,,,0.8,alu=021f00c494f4ca53,,logs/MUT_A5_trunc16.log,
+MUT_A6_swap_xy,mutation,bmc,1,-,PASS,,,,,,0.8,alu=09b96ef058b9081d,,logs/MUT_A6_swap_xy.log,
+MUT_A7_unsigned_mul,mutation,bmc,1,-,FAIL,p1_miter.v:41.15-41.29,0,,,,0.6,alu=4a3524c2f855f224,,logs/MUT_A7_unsigned_mul.log,
+MUT_C1_alu_src,mutation,bmc,1,-,FAIL,p2_a5_bad_funct7,0,,,,0.6,cu=efc0d362491cb39b,,logs/MUT_C1_alu_src.log,claims newly failing vs baseline_current: p2_a3
+MUT_C2_no_writeback,mutation,bmc,1,-,FAIL,p2_a3_legal_tuple,0,,,,0.6,cu=c1a28e0f4482a6af,,logs/MUT_C2_no_writeback.log,"claims newly failing vs baseline_current: p2_a3,p2_a5->PASS"
+MUT_C3_illegal_wb,mutation,bmc,1,-,FAIL,p2_a5_bad_funct7,0,,,,0.6,cu=a23289723742e591,,logs/MUT_C3_illegal_wb.log,"claims newly failing vs baseline_current: p2_a1,p2_a2"
+MUT_C4_rs_swap,mutation,bmc,1,-,FAIL,p2_a5_bad_funct7,0,,,,0.6,cu=af8ac573ef715cae,,logs/MUT_C4_rs_swap.log,claims newly failing vs baseline_current: p2_a3
+MUT_C5_spurious_load,mutation,bmc,1,-,FAIL,p2_a5_bad_funct7,0,,,,0.6,cu=a6729c5f4a65e142,,logs/MUT_C5_spurious_load.log,claims newly failing vs baseline_current: p2_a3

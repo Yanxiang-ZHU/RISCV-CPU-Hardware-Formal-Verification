@@ -1,0 +1,106 @@
+--- myCPU.v (main RTL, no S2 fix)
++++ myCPU_p4.v (monitored copy, S2_FIX present)
+@@ -1,4 +1,4 @@
+-module myCPU (
++module myCPU_p4 (
+         input clk,
+         input rst,
+         input [31:0] mem_data,
+@@ -14,7 +14,37 @@
+         output debug_wb_sw,        // Debug signal for store word operation, can be used for debugging purposes
+         output debug_wb_j,
+         output reg [31:0] branch_taken_count,
+-        output reg [31:0] branch_mispredict_count
++        output reg [31:0] branch_mispredict_count,
++        // ---- harness-only monitor ports (P3/P4/P5). Behaviour unchanged.
++        output [31:0]  mon_pc,
++        output [31:0]  mon_if_id_instr,
++        output [31:0]  mon_id_ex_instr,
++        output [31:0]  mon_instr_new,
++        output [31:0]  mon_id_ex_acc,
++        output [31:0]  mon_acc_fwd,
++        output        mon_id_ex_alu_pc_select,
++        output        mon_id_ex_alu_src,
++        output [31:0]  mon_alu_a,
++        output [31:0]  mon_alu_b,
++        output [31:0]  mon_ex_mem_pc,
++        output [31:0]  mon_ex_mem_alu_result,
++        output [31:0]  mon_mem_wb_value,
++        output [31:0]  mon_x0,
++        output [4:0]  mon_id_ex_alu_op,
++        output [4:0]  mon_id_ex_rd,
++        output [4:0]  mon_id_ex_rs1_addr,
++        output [4:0]  mon_id_ex_rs2_addr,
++        output [4:0]  mon_ex_mem_rd,
++        output [4:0]  mon_mem_wb_rd,
++        output  mon_id_ex_reg_write,
++        output  mon_ex_mem_reg_write,
++        output  mon_mem_wb_reg_write,
++        output  mon_ex_mem_jump,
++        output  mon_ex_mem_mem_to_reg,
++        output  mon_mem_wb_mem_to_reg,
++        output  mon_id_ex_mem_read,
++        output  mon_stall,
++        output  mon_flush
+     );
+ 
+     // pc register
+@@ -226,10 +256,21 @@
+ 
+     wire [31:0] alu_in1 = (ID_EX_ALU_PC_SELECT) ? ID_EX_PC : forwarded_rs1;
+ 
++`ifdef S2_FIX
++    // S2 fix: the rs2 bypass now makes the same jump selection that the rs1 bypass
++    // already made. Without it, a consumer reading the link register as rs2 within
++    // two cycles of jal/jalr receives EX_MEM/MEM_WB ALU result (the target address)
++    // instead of PC+4. Found by P4 (fv/p3_p4), counterexample at depth 6.
++    wire [31:0] alu_in2 = (forward_b == 2'b00) ? (ID_EX_ALU_SRC ? ID_EX_IMM : ID_EX_RS2) :
++         (forward_b == 2'b01) ? (ID_EX_ALU_SRC ? ID_EX_IMM : (MEM_WB_JUMP ? (MEM_WB_PC + 4) : (MEM_WB_MEM_TO_REG ? MEM_WB_MEM_DATA : MEM_WB_ALU_RESULT))) :
++         (forward_b == 2'b10) ? (ID_EX_ALU_SRC ? ID_EX_IMM : (EX_MEM_JUMP ? (EX_MEM_PC + 4) : EX_MEM_ALU_RESULT)) :
++         (ID_EX_ALU_SRC ? ID_EX_IMM : ID_EX_RS2);
++`else
+     wire [31:0] alu_in2 = (forward_b == 2'b00) ? (ID_EX_ALU_SRC ? ID_EX_IMM : ID_EX_RS2) :
+          (forward_b == 2'b01) ? (ID_EX_ALU_SRC ? ID_EX_IMM : (MEM_WB_MEM_TO_REG ? MEM_WB_MEM_DATA : MEM_WB_ALU_RESULT)) :
+          (forward_b == 2'b10) ? (ID_EX_ALU_SRC ? ID_EX_IMM : EX_MEM_ALU_RESULT) :
+          (ID_EX_ALU_SRC ? ID_EX_IMM : ID_EX_RS2);  // alu_in2 can be immediate while alu_in1 is not
++`endif
+ 
+     // Accumulator forwarding: DOTP reads rd as an operand, but rd is not in the
+     // rs1/rs2 fields, so the forwarding unit (which only compares those two address
+@@ -449,4 +490,36 @@
+             end
+         end
+     end
++
++    // ---- harness-only monitor assignments ----
++    assign mon_pc = pc;
++    assign mon_if_id_instr = IF_ID_INSTR;
++    assign mon_id_ex_instr = ID_EX_INSTR;
++    assign mon_instr_new = instr_new;
++    assign mon_id_ex_acc = ID_EX_ACC;
++    assign mon_acc_fwd = acc_fwd;
++    assign mon_id_ex_alu_pc_select = ID_EX_ALU_PC_SELECT;
++    assign mon_id_ex_alu_src = ID_EX_ALU_SRC;
++    assign mon_alu_a = alu_in1;
++    assign mon_alu_b = alu_in2;
++    assign mon_ex_mem_pc = EX_MEM_PC;
++    assign mon_ex_mem_alu_result = EX_MEM_ALU_RESULT;
++    assign mon_mem_wb_value = wb_value;
++    assign mon_x0 = RF.registers[0];
++    assign mon_id_ex_alu_op = ID_EX_ALU_OP;
++    assign mon_id_ex_rd = ID_EX_RD;
++    assign mon_id_ex_rs1_addr = ID_EX_RS1_ADDR;
++    assign mon_id_ex_rs2_addr = ID_EX_RS2_ADDR;
++    assign mon_ex_mem_rd = EX_MEM_RD;
++    assign mon_mem_wb_rd = MEM_WB_RD;
++    assign mon_id_ex_reg_write = ID_EX_REG_WRITE;
++    assign mon_ex_mem_reg_write = EX_MEM_REG_WRITE;
++    assign mon_mem_wb_reg_write = MEM_WB_REG_WRITE;
++    assign mon_ex_mem_jump = EX_MEM_JUMP;
++    assign mon_ex_mem_mem_to_reg = EX_MEM_MEM_TO_REG;
++    assign mon_mem_wb_mem_to_reg = MEM_WB_MEM_TO_REG;
++    assign mon_id_ex_mem_read = ID_EX_MEM_READ;
++    assign mon_stall = stall;
++    assign mon_flush = flush;
++
+ endmodule

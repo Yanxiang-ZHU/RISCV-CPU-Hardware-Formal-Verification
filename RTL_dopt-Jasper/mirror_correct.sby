@@ -1,0 +1,30 @@
+# Local mirror of P1/run_correct.tcl, run with Yosys/SBY instead of JasperGold.
+# Purpose: confirm the expected verdict of the Jasper project before it is taken
+# to the lab. It compiles the SAME wrapper file with -DYOSYS_MIRROR, so the named
+# properties are the ones in the Jasper script, only in Yosys-immediate syntax.
+# SBY copies the [files] entries into a flat src/ directory, hence basenames in
+# the script and -I. for the include.
+
+[tasks]
+prove
+cover
+
+[options]
+prove: mode bmc
+prove: depth 1
+cover: mode cover
+cover: depth 1
+
+[engines]
+smtbmc bitwuzla
+
+[files]
+rtl/alu.v
+golden/golden_dotp.v
+wrapper/p1_checks.svh
+wrapper/p1_wrap_correct.sv
+
+[script]
+read_verilog -formal -DYOSYS_MIRROR -sv -I. alu.v golden_dotp.v p1_wrap_correct.sv
+prep -top p1_wrap_correct
+flatten

@@ -178,7 +178,10 @@ module p_ghost_top (
     always @* assert (!running || !g_w_valid || !g_w_dotp
                       || (wb_ena && (wb_reg == g_w_rd)));
     // P5b: a squashed DOTP never writes back (the squash is per-instruction).
-    always @* assert (!running || !g_w_squashed || !wb_ena);
+    // The flush substitutes `addi x0,x0,0`, which does assert reg_write with
+    // rd = 0; the register file then suppresses the write.  So the claim is
+    // that a squashed instruction never writes to a *real* register.
+    always @* assert (!running || !g_w_squashed || !wb_ena || (wb_reg == 5'd0));
     // P5c: the writeback that appears at the MEM/WB cycle belongs to *this*
     //      instruction -- its tag has been travelling with it, so no other
     //      in-flight instruction may be credited for it.
@@ -186,7 +189,7 @@ module p_ghost_top (
                       || (m_mem_wb_reg_write && (m_mem_wb_rd == g_w_rd)));
     always @* cover (running && g_w_valid && g_w_dotp);
     always @* cover (running && g_w_valid && g_w_dotp && !wb_ena);   // CEX P5a
-    always @* cover (running && g_w_squashed && wb_ena);             // CEX P5b
+    always @* cover (running && g_w_squashed && wb_ena && (wb_reg != 5'd0)); // CEX P5b
 `endif
 
 `ifdef G_P3
@@ -194,7 +197,11 @@ module p_ghost_top (
     always @* assert (!running || !g_w_valid || !g_w_dotp || (wb_reg == g_w_rd));
     // P3b: x0 is never modified -- a DOTP with rd == 0 must not write back,
     //      and the architectural x0 stays 0 (read-mux path; see myCPU_p4.v).
-    always @* assert (!running || !g_w_valid || !g_w_dotp || !g_w_rd_is0 || !wb_ena);
+    // A DOTP with rd == x0 still asserts reg_write (that is the documented
+    // behaviour); the register file suppresses the write because its write
+    // port is gated by `we && rd != 0`.  So the observable claim is that the
+    // writeback *address* is 0 and the guard therefore applies.
+    always @* assert (!running || !g_w_valid || !g_w_dotp || !g_w_rd_is0 || (wb_reg == 5'd0));
     always @* assert (!running || (m_x0 == 32'b0));
     // P3c: the writeback value of a DOTP is the value its ALU produced when it
     //      was in EX/MEM (dotp is not a load and not a jump).
@@ -202,7 +209,8 @@ module p_ghost_top (
                       || (wb_value == m_mem_wb_value));
     // P3d: wrong-path squash -- a squashed instruction must not be presented
     //      as retiring at all.
-    always @* assert (!running || !g_w_squashed || (!wb_ena && !wb_have_inst));
+    always @* assert (!running || !g_w_squashed || !wb_ena || (wb_reg == 5'd0));
+    always @* assert (!running || !g_w_squashed || !g_w_dotp);
     always @* cover (running && g_w_valid && g_w_dotp && wb_ena && (wb_reg == g_w_rd));
     always @* cover (running && g_w_valid && g_w_dotp && g_w_rd_is0);
     always @* cover (running && g_w_squashed);

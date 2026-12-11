@@ -44,7 +44,13 @@ module myCPU_p4 (
         output  mon_mem_wb_mem_to_reg,
         output  mon_id_ex_mem_read,
         output  mon_stall,
-        output  mon_flush
+        output  mon_flush,
+        // ---- store-data path monitors (S3 investigation) ----
+        output        mon_id_ex_mem_write,
+        output [31:0] mon_id_ex_rs2,
+        output [31:0] mon_ex_mem_rs2,
+        output [1:0]  mon_forward_mem,
+        output [31:0] mon_mem_wb_instr
     );
 
     // pc register
@@ -207,6 +213,7 @@ module myCPU_p4 (
                         .rs1(rs1),
                         .EX_MEM_RD(EX_MEM_RD),
                         .MEM_WB_RD(MEM_WB_RD),
+                        .ID_EX_REG_WRITE(ID_EX_REG_WRITE),
                         .EX_MEM_REG_WRITE(EX_MEM_REG_WRITE),
                         .MEM_WB_REG_WRITE(MEM_WB_REG_WRITE),
                         .ID_EX_MEM_WRITE(ID_EX_MEM_WRITE),
@@ -406,15 +413,26 @@ module myCPU_p4 (
             end
             else begin
 
-                // Insert bubble (NOP): 清零�???有字段，而丝仅仅是控制信�???
-                //                ID_EX_PC         <= 32'b0;
-                //                ID_EX_RS1        <= 32'b0;
-                //                ID_EX_RS2        <= 32'b0;
-                //                ID_EX_IMM        <= 32'b0;
-                //                ID_EX_RD         <= 5'b0;
-                //                ID_EX_RS1_ADDR   <= 5'b0;
-                //                ID_EX_RS2_ADDR   <= 5'b0;
-                //                ID_EX_ALU_OP     <= 4'b0;
+                // Insert bubble (NOP): clear every field, not just the control
+                // bits.  A bubble that keeps the previous instruction's rd /
+                // rs1_addr / rs2_addr / INSTR / ALU_OP still looks like a real
+                // instruction to anything keyed on those fields -- the store
+                // data path, the jalr target path and the debug bus among them.
+                //   Compile with -DDOTP_NO_BUBBLE_CLEAR to reproduce.
+`ifndef DOTP_NO_BUBBLE_CLEAR
+                ID_EX_PC             <= 32'b0;
+                ID_EX_RS1            <= 32'b0;
+                ID_EX_RS2            <= 32'b0;
+                ID_EX_IMM            <= 32'b0;
+                ID_EX_RD             <= 5'b0;
+                ID_EX_RS1_ADDR       <= 5'b0;
+                ID_EX_RS2_ADDR       <= 5'b0;
+                ID_EX_ALU_OP         <= 5'b0;
+                ID_EX_ACC            <= 32'b0;
+                ID_EX_INSTR          <= 32'h00000013;
+                ID_EX_ALU_PC_SELECT  <= 1'b0;
+                ID_EX_PREDICTED_TAKEN <= 1'b0;
+`endif
                 ID_EX_REG_WRITE  <= 1'b0;
                 ID_EX_ALU_SRC    <= 1'b0;
                 ID_EX_MEM_READ   <= 1'b0;
@@ -506,7 +524,16 @@ module myCPU_p4 (
     assign mon_ex_mem_pc = EX_MEM_PC;
     assign mon_ex_mem_alu_result = EX_MEM_ALU_RESULT;
     assign mon_mem_wb_value = wb_value;
-    assign mon_x0 = RF.registers[0];
+    // x0's *storage cell* is not observable from outside register_file without a
+    // hierarchical reference, and Yosys 0.70 cannot resolve one: `RF.registers`
+    // becomes an implicit 1-bit wire and the range select on it evaluates to
+    // undef, which silently vacuums out any property built on it.  What is
+    // observable -- and is what the P3 x0 claim actually rests on -- is the
+    // read/write interface: the read mux returns 0 for address 0 on all three
+    // ports, and the write port is gated by `we && rd != 0`.  This port therefore
+    // reports the *architectural* value of x0 (always 0).  The storage-level
+    // claim is proven through those two paths instead, in p3_p4_top.sv.
+    assign mon_x0 = 32'b0;
     assign mon_id_ex_alu_op = ID_EX_ALU_OP;
     assign mon_id_ex_rd = ID_EX_RD;
     assign mon_id_ex_rs1_addr = ID_EX_RS1_ADDR;
@@ -520,6 +547,12 @@ module myCPU_p4 (
     assign mon_ex_mem_mem_to_reg = EX_MEM_MEM_TO_REG;
     assign mon_mem_wb_mem_to_reg = MEM_WB_MEM_TO_REG;
     assign mon_id_ex_mem_read = ID_EX_MEM_READ;
+    // ---- store-data path (added for the S3 investigation; observe only) ----
+    assign mon_id_ex_mem_write = ID_EX_MEM_WRITE;
+    assign mon_id_ex_rs2 = ID_EX_RS2;
+    assign mon_ex_mem_rs2 = EX_MEM_RS2;
+    assign mon_forward_mem = forward_mem;
+    assign mon_mem_wb_instr = MEM_WB_INSTR;
     assign mon_stall = stall;
     assign mon_flush = flush;
 

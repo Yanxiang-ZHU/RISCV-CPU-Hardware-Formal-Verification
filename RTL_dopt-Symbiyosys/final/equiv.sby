@@ -1,0 +1,30 @@
+[tasks]
+prove
+cover
+
+[options]
+prove: mode prove
+cover: mode cover
+prove: depth 14
+cover: depth 14
+
+[engines]
+smtbmc bitwuzla
+
+[files]
+../../../src/alu.v
+../../../src/control_unit.v
+../../../src/forwarding_unit.v
+../../../src/hazard_detection_unit.v
+../../../src/immediate_gen.v
+../../../src/register_file.v
+../../../src/branch_predictor.v
+../../../src/myCPU.v
+../../../src/myCPU_p4.v
+p_cpu_equiv.sv
+
+[script]
+read_verilog -formal -sv alu.v control_unit.v forwarding_unit.v hazard_detection_unit.v immediate_gen.v register_file.v branch_predictor.v
+read_verilog -formal -sv myCPU.v myCPU_p4.v
+read_verilog -formal -sv p_cpu_equiv.sv
+prep -top p_cpu_equiv

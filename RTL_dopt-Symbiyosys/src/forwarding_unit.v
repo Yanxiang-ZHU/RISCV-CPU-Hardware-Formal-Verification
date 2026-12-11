@@ -4,7 +4,10 @@
 module forwarding_unit(
         input [4:0] ID_EX_RS1_ADDR, ID_EX_RS2_ADDR,
         input [4:0] ID_EX_RD,EX_MEM_RD, MEM_WB_RD,
-        input EX_MEM_REG_WRITE, MEM_WB_REG_WRITE,ID_EX_MEM_WRITE,EX_MEM_MEM_READ,
+        input EX_MEM_REG_WRITE, MEM_WB_REG_WRITE,ID_EX_MEM_WRITE,EX_MEM_MEM_READ,
+        // S3: the ID/EX slot's own writeback enable is needed so the
+        //        jalr forwarding can tell a real producer from a bubble.
+        input ID_EX_REG_WRITE,
         input jump,
         input [4:0] rs1,
         output reg [1:0] forward_a, forward_b,
@@ -30,14 +33,30 @@ module forwarding_unit(
         else if (MEM_WB_REG_WRITE && MEM_WB_RD != 0 && MEM_WB_RD == ID_EX_RS2_ADDR)
             forward_b = 2'b01;
 
+        // S3 fix: a slot may only be a forwarding source if it is a genuine
+        // register producer.  Without the REG_WRITE tests below, a slot that
+        // writes nothing -- a stall bubble, a branch, a store -- still carries
+        // its rd field and satisfies the address comparison, so a real store's
+        // data (forward_mem) or a jalr target (forward_jalr) gets replaced by
+        // that slot's stale ALU result.  Reproduce with -DDOTP_NO_MEM_FWD_GATE.
+`ifdef DOTP_NO_MEM_FWD_GATE
         if (ID_EX_MEM_WRITE && EX_MEM_RD != 0 && EX_MEM_RD == ID_EX_RS2_ADDR && EX_MEM_MEM_READ)
             forward_mem = 2'b01;
         else if(ID_EX_MEM_WRITE && EX_MEM_RD != 0 && EX_MEM_RD == ID_EX_RS2_ADDR && !EX_MEM_MEM_READ)
             forward_mem = 2'b11;
         else if (ID_EX_MEM_WRITE && MEM_WB_RD != 0 && MEM_WB_RD == ID_EX_RS2_ADDR)
             forward_mem = 2'b10;
+`else
+        if (ID_EX_MEM_WRITE && EX_MEM_REG_WRITE && EX_MEM_RD != 0 && EX_MEM_RD == ID_EX_RS2_ADDR && EX_MEM_MEM_READ)
+            forward_mem = 2'b01;
+        else if(ID_EX_MEM_WRITE && EX_MEM_REG_WRITE && EX_MEM_RD != 0 && EX_MEM_RD == ID_EX_RS2_ADDR && !EX_MEM_MEM_READ)
+            forward_mem = 2'b11;
+        else if (ID_EX_MEM_WRITE && MEM_WB_REG_WRITE && MEM_WB_RD != 0 && MEM_WB_RD == ID_EX_RS2_ADDR)
+            forward_mem = 2'b10;
+`endif
 
 
+`ifdef DOTP_NO_MEM_FWD_GATE
         if ( jump && ID_EX_RD !=0&& rs1 == ID_EX_RD )
             forward_jalr = 2'b01;
         else if ( jump && EX_MEM_RD !=0 && rs1 == EX_MEM_RD )
@@ -46,6 +65,16 @@ module forwarding_unit(
             forward_jalr = 2'b11;
         else
             forward_jalr = 2'b00;
+`else
+        if ( jump && ID_EX_REG_WRITE && ID_EX_RD !=0 && rs1 == ID_EX_RD )
+            forward_jalr = 2'b01;
+        else if ( jump && EX_MEM_REG_WRITE && EX_MEM_RD !=0 && rs1 == EX_MEM_RD )
+            forward_jalr = 2'b10;
+        else if (jump && MEM_WB_REG_WRITE && MEM_WB_RD !=0 && rs1 == MEM_WB_RD )
+            forward_jalr = 2'b11;
+        else
+            forward_jalr = 2'b00;
+`endif
 
 
     end

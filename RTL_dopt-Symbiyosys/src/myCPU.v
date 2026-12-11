@@ -177,6 +177,7 @@ module myCPU (
                         .rs1(rs1),
                         .EX_MEM_RD(EX_MEM_RD),
                         .MEM_WB_RD(MEM_WB_RD),
+                        .ID_EX_REG_WRITE(ID_EX_REG_WRITE),
                         .EX_MEM_REG_WRITE(EX_MEM_REG_WRITE),
                         .MEM_WB_REG_WRITE(MEM_WB_REG_WRITE),
                         .ID_EX_MEM_WRITE(ID_EX_MEM_WRITE),
@@ -376,15 +377,26 @@ module myCPU (
             end
             else begin
 
-                // Insert bubble (NOP): 清零�???有字段，而丝仅仅是控制信�???
-                //                ID_EX_PC         <= 32'b0;
-                //                ID_EX_RS1        <= 32'b0;
-                //                ID_EX_RS2        <= 32'b0;
-                //                ID_EX_IMM        <= 32'b0;
-                //                ID_EX_RD         <= 5'b0;
-                //                ID_EX_RS1_ADDR   <= 5'b0;
-                //                ID_EX_RS2_ADDR   <= 5'b0;
-                //                ID_EX_ALU_OP     <= 4'b0;
+                // Insert bubble (NOP): clear every field, not just the control
+                // bits.  A bubble that keeps the previous instruction's rd /
+                // rs1_addr / rs2_addr / INSTR / ALU_OP still looks like a real
+                // instruction to anything keyed on those fields -- the store
+                // data path, the jalr target path and the debug bus among them.
+                //   Compile with -DDOTP_NO_BUBBLE_CLEAR to reproduce.
+`ifndef DOTP_NO_BUBBLE_CLEAR
+                ID_EX_PC             <= 32'b0;
+                ID_EX_RS1            <= 32'b0;
+                ID_EX_RS2            <= 32'b0;
+                ID_EX_IMM            <= 32'b0;
+                ID_EX_RD             <= 5'b0;
+                ID_EX_RS1_ADDR       <= 5'b0;
+                ID_EX_RS2_ADDR       <= 5'b0;
+                ID_EX_ALU_OP         <= 5'b0;
+                ID_EX_ACC            <= 32'b0;
+                ID_EX_INSTR          <= 32'h00000013;
+                ID_EX_ALU_PC_SELECT  <= 1'b0;
+                ID_EX_PREDICTED_TAKEN <= 1'b0;
+`endif
                 ID_EX_REG_WRITE  <= 1'b0;
                 ID_EX_ALU_SRC    <= 1'b0;
                 ID_EX_MEM_READ   <= 1'b0;

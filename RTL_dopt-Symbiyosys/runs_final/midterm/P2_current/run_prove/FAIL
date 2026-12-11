@@ -1,0 +1,9 @@
+Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+Elapsed process time unvailable on Windows
+engine_0 (smtbmc bitwuzla) returned FAIL for basecase
+counterexample trace [basecase]: engine_0\trace.vcd
+counterexample trace [basecase]: engine_0\trace.yw
+  failed assertion p2_audit_miter.p2_a5_bad_funct7 at p2_audit_miter.sv:76.15-76.47
+counterexample trace [induction]: engine_0\trace_induct.vcd
+counterexample trace [induction]: engine_0\trace_induct.yw
+  failed assertion p2_audit_miter.p2_a5_bad_funct7 at p2_audit_miter.sv:76.15-76.47

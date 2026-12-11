@@ -223,11 +223,20 @@ module control_unit(
             // rd is both source (accumulator) and destination: this is a read-modify-write
             // instruction, and the accumulator operand is carried on a separate path.
             7'b0001011: begin
-                // Format-level check: the specification fixes funct3 = 3'b000.
-                // Without this guard the decoder keys on the opcode alone, so
-                // every one of the 8 custom-0 funct3 values decodes as DOTP.
-                // Property p2_decode/SPEC_FUNCT3 found that (CEX: 0x4200500B).
-                if (instr[14:12] == 3'b000) begin
+                // Format-level check: the specification fixes funct3 = 3'b000 and
+                // funct7 = 7'b0000000.
+                //   Without the funct3 guard the decoder keys on the opcode alone, so
+                //   all 8 custom-0 funct3 values decode as DOTP.
+                //   Property p2_a4_bad_funct3 found that (CEX: 0x4200500B).
+                //   Without the funct7 guard, all 128 custom-0 funct7 values with
+                //   funct3 = 000 still decode as DOTP. Property p2_a5_bad_funct7 found
+                //   that (CEX: 0x0200000B). S1 is two guards, not one.
+                //   Compile with -DDOTP_NO_FUNCT7_GUARD to reproduce the second.
+`ifdef DOTP_NO_FUNCT7_GUARD
+                if (funct3 == 3'b000) begin
+`else
+                if ((funct3 == 3'b000) && (funct7 == 7'b0000000)) begin
+`endif
                     reg_write = 1;
                     alu_src   = 0;
                     alu_op    = 5'b10010;

@@ -1,0 +1,33 @@
+SBY  2:18:35 [run_prove] Removing directory 'D:\Columbia\6863 Formal Verification\github\RISCV-CPU-Hardware-Formal-Verification\RTL_dopt-Symbiyosys\runs_final\fixed\P2_current\run_prove'.
+SBY  2:18:35 [run_prove] Copy 'D:\Columbia\6863 Formal Verification\github\RISCV-CPU-Hardware-Formal-Verification\RTL_dopt-Symbiyosys\runs_final\fixed\P2_current\control_unit.v' to 'D:\Columbia\6863 Formal Verification\github\RISCV-CPU-Hardware-Formal-Verification\RTL_dopt-Symbiyosys\runs_final\fixed\P2_current\run_prove\src\control_unit.v'.
+SBY  2:18:35 [run_prove] Copy 'D:\Columbia\6863 Formal Verification\github\RISCV-CPU-Hardware-Formal-Verification\RTL_dopt-Symbiyosys\runs_final\fixed\P2_current\control_unit_base.v' to 'D:\Columbia\6863 Formal Verification\github\RISCV-CPU-Hardware-Formal-Verification\RTL_dopt-Symbiyosys\runs_final\fixed\P2_current\run_prove\src\control_unit_base.v'.
+SBY  2:18:35 [run_prove] Copy 'D:\Columbia\6863 Formal Verification\github\RISCV-CPU-Hardware-Formal-Verification\RTL_dopt-Symbiyosys\runs_final\fixed\P2_current\p2_audit_miter.sv' to 'D:\Columbia\6863 Formal Verification\github\RISCV-CPU-Hardware-Formal-Verification\RTL_dopt-Symbiyosys\runs_final\fixed\P2_current\run_prove\src\p2_audit_miter.sv'.
+SBY  2:18:35 [run_prove] Copy 'D:\Columbia\6863 Formal Verification\github\RISCV-CPU-Hardware-Formal-Verification\RTL_dopt-Symbiyosys\runs_final\fixed\P2_current\dotp_events.svh' to 'D:\Columbia\6863 Formal Verification\github\RISCV-CPU-Hardware-Formal-Verification\RTL_dopt-Symbiyosys\runs_final\fixed\P2_current\run_prove\src\dotp_events.svh'.
+SBY  2:18:35 [run_prove] engine_0: smtbmc bitwuzla
+SBY  2:18:35 [run_prove] base: starting process "cd run_prove/src& yosys -ql ../model/design.log ../model/design.ys"
+SBY  2:18:35 [run_prove] base: finished (returncode=0)
+SBY  2:18:35 [run_prove] prep: starting process "cd run_prove/model& yosys -ql design_prep.log design_prep.ys"
+SBY  2:18:35 [run_prove] prep: finished (returncode=0)
+SBY  2:18:35 [run_prove] smt2: starting process "cd run_prove/model& yosys -ql design_smt2.log design_smt2.ys"
+SBY  2:18:35 [run_prove] smt2: finished (returncode=0)
+SBY  2:18:35 [run_prove] engine_0.basecase: starting process "cd run_prove& yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 1  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  2:18:35 [run_prove] engine_0.induction: starting process "cd run_prove& yosys-smtbmc -s bitwuzla --presat --unroll -i --noprogress -t 1  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY  2:18:35 [run_prove] engine_0.induction: ##   0:00:00  Solver: bitwuzla
+SBY  2:18:35 [run_prove] engine_0.induction: ##   0:00:00  Trying induction in step 1..
+SBY  2:18:35 [run_prove] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY  2:18:35 [run_prove] engine_0.induction: ##   0:00:00  Status: passed
+SBY  2:18:35 [run_prove] engine_0.basecase: ##   0:00:00  Solver: bitwuzla
+SBY  2:18:35 [run_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY  2:18:35 [run_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY  2:18:35 [run_prove] engine_0.basecase: ##   0:00:00  Status: passed
+SBY  2:18:35 [run_prove] engine_0.basecase: finished (returncode=0)
+SBY  2:18:35 [run_prove] engine_0.basecase: Status returned by engine for basecase: pass
+SBY  2:18:36 [run_prove] engine_0.induction: finished (returncode=0)
+SBY  2:18:36 [run_prove] engine_0.induction: Status returned by engine for induction: pass
+SBY  2:18:36 [run_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  2:18:36 [run_prove] summary: Elapsed process time unvailable on Windows
+SBY  2:18:36 [run_prove] summary: engine_0 (smtbmc bitwuzla) returned pass for basecase
+SBY  2:18:36 [run_prove] summary: engine_0 (smtbmc bitwuzla) returned pass for induction
+SBY  2:18:36 [run_prove] summary: engine_0 did not produce any traces
+SBY  2:18:36 [run_prove] summary: successful proof by k-induction.
+SBY  2:18:36 [run_prove] DONE (PASS, rc=0)

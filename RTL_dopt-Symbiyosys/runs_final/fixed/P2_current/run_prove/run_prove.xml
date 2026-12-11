@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-12-11T02:18:36" hostname="DESKTOP-O6G57PU" package="run" id="0" name="prove" tests="11" errors="0" failures="0" time="0" skipped="6">
+<properties>
+<property name="os" value="Windows"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="prove" name="build execution" time="0">
+</testcase>
+<testcase classname="prove" name="Property COVER in p2_audit_miter at p2_audit_miter.sv:78.15-78.49" time="0" type="COVER" location="p2_audit_miter.sv:78.15-78.49" id="_witness_.check_p2_audit_miter_sv_78_cover_122">
+<skipped />
+</testcase>
+<testcase classname="prove" name="Property COVER in p2_audit_miter at p2_audit_miter.sv:79.15-79.40" time="0" type="COVER" location="p2_audit_miter.sv:79.15-79.40" id="_witness_.check_p2_audit_miter_sv_79_cover_132">
+<skipped />
+</testcase>
+<testcase classname="prove" name="Property COVER in p2_audit_miter at p2_audit_miter.sv:80.15-80.40" time="0" type="COVER" location="p2_audit_miter.sv:80.15-80.40" id="_witness_.check_p2_audit_miter_sv_80_cover_143">
+<skipped />
+</testcase>
+<testcase classname="prove" name="Property COVER in p2_audit_miter at p2_audit_miter.sv:81.15-81.47" time="0" type="COVER" location="p2_audit_miter.sv:81.15-81.47" id="_witness_.check_p2_audit_miter_sv_81_cover_145">
+<skipped />
+</testcase>
+<testcase classname="prove" name="Property COVER in p2_audit_miter at p2_audit_miter.sv:82.15-82.47" time="0" type="COVER" location="p2_audit_miter.sv:82.15-82.47" id="_witness_.check_p2_audit_miter_sv_82_cover_148">
+<skipped />
+</testcase>
+<testcase classname="prove" name="Property COVER in p2_audit_miter at p2_audit_miter.sv:83.15-83.47" time="0" type="COVER" location="p2_audit_miter.sv:83.15-83.47" id="_witness_.check_p2_audit_miter_sv_83_cover_151">
+<skipped />
+</testcase>
+<testcase classname="prove" name="Property ASSERT in p2_audit_miter at p2_audit_miter.sv:72.15-72.46" time="0" type="ASSERT" location="p2_audit_miter.sv:72.15-72.46" id="p2_a1_isolation">
+</testcase>
+<testcase classname="prove" name="Property ASSERT in p2_audit_miter at p2_audit_miter.sv:73.15-73.50" time="0" type="ASSERT" location="p2_audit_miter.sv:73.15-73.50" id="p2_a2_no_illegal_wb">
+</testcase>
+<testcase classname="prove" name="Property ASSERT in p2_audit_miter at p2_audit_miter.sv:74.15-74.48" time="0" type="ASSERT" location="p2_audit_miter.sv:74.15-74.48" id="p2_a3_legal_tuple">
+</testcase>
+<testcase classname="prove" name="Property ASSERT in p2_audit_miter at p2_audit_miter.sv:75.15-75.47" time="0" type="ASSERT" location="p2_audit_miter.sv:75.15-75.47" id="p2_a4_bad_funct3">
+</testcase>
+<testcase classname="prove" name="Property ASSERT in p2_audit_miter at p2_audit_miter.sv:76.15-76.47" time="0" type="ASSERT" location="p2_audit_miter.sv:76.15-76.47" id="p2_a5_bad_funct7">
+</testcase>
+<system-out>SBY  2:18:35 [run_prove] Removing directory 'D:\Columbia\6863 Formal Verification\github\RISCV-CPU-Hardware-Formal-Verification\RTL_dopt-Symbiyosys\runs_final\fixed\P2_current\run_prove'.
+SBY  2:18:35 [run_prove] Copy 'D:\Columbia\6863 Formal Verification\github\RISCV-CPU-Hardware-Formal-Verification\RTL_dopt-Symbiyosys\runs_final\fixed\P2_current\control_unit.v' to 'D:\Columbia\6863 Formal Verification\github\RISCV-CPU-Hardware-Formal-Verification\RTL_dopt-Symbiyosys\runs_final\fixed\P2_current\run_prove\src\control_unit.v'.
+SBY  2:18:35 [run_prove] Copy 'D:\Columbia\6863 Formal Verification\github\RISCV-CPU-Hardware-Formal-Verification\RTL_dopt-Symbiyosys\runs_final\fixed\P2_current\control_unit_base.v' to 'D:\Columbia\6863 Formal Verification\github\RISCV-CPU-Hardware-Formal-Verification\RTL_dopt-Symbiyosys\runs_final\fixed\P2_current\run_prove\src\control_unit_base.v'.
+SBY  2:18:35 [run_prove] Copy 'D:\Columbia\6863 Formal Verification\github\RISCV-CPU-Hardware-Formal-Verification\RTL_dopt-Symbiyosys\runs_final\fixed\P2_current\p2_audit_miter.sv' to 'D:\Columbia\6863 Formal Verification\github\RISCV-CPU-Hardware-Formal-Verification\RTL_dopt-Symbiyosys\runs_final\fixed\P2_current\run_prove\src\p2_audit_miter.sv'.
+SBY  2:18:35 [run_prove] Copy 'D:\Columbia\6863 Formal Verification\github\RISCV-CPU-Hardware-Formal-Verification\RTL_dopt-Symbiyosys\runs_final\fixed\P2_current\dotp_events.svh' to 'D:\Columbia\6863 Formal Verification\github\RISCV-CPU-Hardware-Formal-Verification\RTL_dopt-Symbiyosys\runs_final\fixed\P2_current\run_prove\src\dotp_events.svh'.
+SBY  2:18:35 [run_prove] engine_0: smtbmc bitwuzla
+SBY  2:18:35 [run_prove] base: starting process &quot;cd run_prove/src&amp; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY  2:18:35 [run_prove] base: finished (returncode=0)
+SBY  2:18:35 [run_prove] prep: starting process &quot;cd run_prove/model&amp; yosys -ql design_prep.log design_prep.ys&quot;
+SBY  2:18:35 [run_prove] prep: finished (returncode=0)
+SBY  2:18:35 [run_prove] smt2: starting process &quot;cd run_prove/model&amp; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY  2:18:35 [run_prove] smt2: finished (returncode=0)
+SBY  2:18:35 [run_prove] engine_0.basecase: starting process &quot;cd run_prove&amp; yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 1  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY  2:18:35 [run_prove] engine_0.induction: starting process &quot;cd run_prove&amp; yosys-smtbmc -s bitwuzla --presat --unroll -i --noprogress -t 1  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2&quot;
+SBY  2:18:35 [run_prove] engine_0.induction: ##   0:00:00  Solver: bitwuzla
+SBY  2:18:35 [run_prove] engine_0.induction: ##   0:00:00  Trying induction in step 1..
+SBY  2:18:35 [run_prove] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY  2:18:35 [run_prove] engine_0.induction: ##   0:00:00  Status: passed
+SBY  2:18:35 [run_prove] engine_0.basecase: ##   0:00:00  Solver: bitwuzla
+SBY  2:18:35 [run_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY  2:18:35 [run_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY  2:18:35 [run_prove] engine_0.basecase: ##   0:00:00  Status: passed
+SBY  2:18:35 [run_prove] engine_0.basecase: finished (returncode=0)
+SBY  2:18:35 [run_prove] engine_0.basecase: Status returned by engine for basecase: pass
+SBY  2:18:36 [run_prove] engine_0.induction: finished (returncode=0)
+SBY  2:18:36 [run_prove] engine_0.induction: Status returned by engine for induction: pass
+SBY  2:18:36 [run_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  2:18:36 [run_prove] summary: Elapsed process time unvailable on Windows
+SBY  2:18:36 [run_prove] summary: engine_0 (smtbmc bitwuzla) returned pass for basecase
+SBY  2:18:36 [run_prove] summary: engine_0 (smtbmc bitwuzla) returned pass for induction
+SBY  2:18:36 [run_prove] summary: engine_0 did not produce any traces
+SBY  2:18:36 [run_prove] summary: successful proof by k-induction.
+SBY  2:18:36 [run_prove] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

@@ -1,0 +1,15 @@
+[options]
+mode cover
+depth 1
+
+[engines]
+smtbmc bitwuzla
+
+[files]
+alu.v
+golden_dotp.v
+p1_miter.v
+
+[script]
+read_verilog -formal -sv alu.v golden_dotp.v p1_miter.v
+prep -top p1_miter

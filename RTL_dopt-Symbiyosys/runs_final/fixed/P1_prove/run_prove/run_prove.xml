@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-12-11T02:18:34" hostname="DESKTOP-O6G57PU" package="run" id="0" name="prove" tests="3" errors="0" failures="0" time="0" skipped="2">
+<properties>
+<property name="os" value="Windows"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="prove" name="build execution" time="0">
+</testcase>
+<testcase classname="prove" name="Property ASSERT in p1_miter at p1_miter.v:41.15-41.29" time="0" type="ASSERT" location="p1_miter.v:41.15-41.29" id="_witness_.check_p1_miter_v_41_assert_66">
+</testcase>
+<testcase classname="prove" name="Property COVER in p1_miter at p1_miter.v:47.15-47.30" time="0" type="COVER" location="p1_miter.v:47.15-47.30" id="_witness_.check_p1_miter_v_47_cover_76">
+<skipped />
+</testcase>
+<testcase classname="prove" name="Property COVER in p1_miter at p1_miter.v:52.15-52.35" time="0" type="COVER" location="p1_miter.v:52.15-52.35" id="_witness_.check_p1_miter_v_52_cover_79">
+<skipped />
+</testcase>
+<system-out>SBY  2:18:33 [run_prove] Removing directory 'D:\Columbia\6863 Formal Verification\github\RISCV-CPU-Hardware-Formal-Verification\RTL_dopt-Symbiyosys\runs_final\fixed\P1_prove\run_prove'.
+SBY  2:18:33 [run_prove] Copy 'D:\Columbia\6863 Formal Verification\github\RISCV-CPU-Hardware-Formal-Verification\RTL_dopt-Symbiyosys\runs_final\fixed\P1_prove\alu.v' to 'D:\Columbia\6863 Formal Verification\github\RISCV-CPU-Hardware-Formal-Verification\RTL_dopt-Symbiyosys\runs_final\fixed\P1_prove\run_prove\src\alu.v'.
+SBY  2:18:33 [run_prove] Copy 'D:\Columbia\6863 Formal Verification\github\RISCV-CPU-Hardware-Formal-Verification\RTL_dopt-Symbiyosys\runs_final\fixed\P1_prove\golden_dotp.v' to 'D:\Columbia\6863 Formal Verification\github\RISCV-CPU-Hardware-Formal-Verification\RTL_dopt-Symbiyosys\runs_final\fixed\P1_prove\run_prove\src\golden_dotp.v'.
+SBY  2:18:33 [run_prove] Copy 'D:\Columbia\6863 Formal Verification\github\RISCV-CPU-Hardware-Formal-Verification\RTL_dopt-Symbiyosys\runs_final\fixed\P1_prove\p1_miter.v' to 'D:\Columbia\6863 Formal Verification\github\RISCV-CPU-Hardware-Formal-Verification\RTL_dopt-Symbiyosys\runs_final\fixed\P1_prove\run_prove\src\p1_miter.v'.
+SBY  2:18:33 [run_prove] engine_0: smtbmc bitwuzla
+SBY  2:18:33 [run_prove] base: starting process &quot;cd run_prove/src&amp; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY  2:18:33 [run_prove] base: finished (returncode=0)
+SBY  2:18:33 [run_prove] prep: starting process &quot;cd run_prove/model&amp; yosys -ql design_prep.log design_prep.ys&quot;
+SBY  2:18:33 [run_prove] prep: finished (returncode=0)
+SBY  2:18:33 [run_prove] smt2: starting process &quot;cd run_prove/model&amp; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY  2:18:33 [run_prove] smt2: finished (returncode=0)
+SBY  2:18:33 [run_prove] engine_0.basecase: starting process &quot;cd run_prove&amp; yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 1  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY  2:18:33 [run_prove] engine_0.induction: starting process &quot;cd run_prove&amp; yosys-smtbmc -s bitwuzla --presat --unroll -i --noprogress -t 1  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2&quot;
+SBY  2:18:33 [run_prove] engine_0.induction: ##   0:00:00  Solver: bitwuzla
+SBY  2:18:33 [run_prove] engine_0.induction: ##   0:00:00  Trying induction in step 1..
+SBY  2:18:34 [run_prove] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY  2:18:34 [run_prove] engine_0.induction: ##   0:00:00  Status: passed
+SBY  2:18:34 [run_prove] engine_0.basecase: ##   0:00:00  Solver: bitwuzla
+SBY  2:18:34 [run_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY  2:18:34 [run_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY  2:18:34 [run_prove] engine_0.basecase: ##   0:00:00  Status: passed
+SBY  2:18:34 [run_prove] engine_0.basecase: finished (returncode=0)
+SBY  2:18:34 [run_prove] engine_0.basecase: Status returned by engine for basecase: pass
+SBY  2:18:34 [run_prove] engine_0.induction: finished (returncode=0)
+SBY  2:18:34 [run_prove] engine_0.induction: Status returned by engine for induction: pass
+SBY  2:18:34 [run_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  2:18:34 [run_prove] summary: Elapsed process time unvailable on Windows
+SBY  2:18:34 [run_prove] summary: engine_0 (smtbmc bitwuzla) returned pass for basecase
+SBY  2:18:34 [run_prove] summary: engine_0 (smtbmc bitwuzla) returned pass for induction
+SBY  2:18:34 [run_prove] summary: engine_0 did not produce any traces
+SBY  2:18:34 [run_prove] summary: successful proof by k-induction.
+SBY  2:18:34 [run_prove] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

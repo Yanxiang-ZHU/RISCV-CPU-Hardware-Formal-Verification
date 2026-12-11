@@ -226,10 +226,22 @@ module myCPU (
 
     wire [31:0] alu_in1 = (ID_EX_ALU_PC_SELECT) ? ID_EX_PC : forwarded_rs1;
 
+    // S2: the rs2 bypass must make the same jump selection the rs1 bypass makes.
+    // Without it a consumer reading the link register as rs2 within two cycles of
+    // jal/jalr receives EX_MEM/MEM_WB_ALU_RESULT (the target address) instead of
+    // PC+4. Found by p3_p4_top.sv, counterexample at step 5.
+    //   Compile with -DDOTP_NO_S2_FWD to reproduce.
+`ifdef DOTP_NO_S2_FWD
     wire [31:0] alu_in2 = (forward_b == 2'b00) ? (ID_EX_ALU_SRC ? ID_EX_IMM : ID_EX_RS2) :
          (forward_b == 2'b01) ? (ID_EX_ALU_SRC ? ID_EX_IMM : (MEM_WB_MEM_TO_REG ? MEM_WB_MEM_DATA : MEM_WB_ALU_RESULT)) :
          (forward_b == 2'b10) ? (ID_EX_ALU_SRC ? ID_EX_IMM : EX_MEM_ALU_RESULT) :
          (ID_EX_ALU_SRC ? ID_EX_IMM : ID_EX_RS2);  // alu_in2 can be immediate while alu_in1 is not
+`else
+    wire [31:0] alu_in2 = (forward_b == 2'b00) ? (ID_EX_ALU_SRC ? ID_EX_IMM : ID_EX_RS2) :
+         (forward_b == 2'b01) ? (ID_EX_ALU_SRC ? ID_EX_IMM : (MEM_WB_JUMP ? (MEM_WB_PC + 4) : (MEM_WB_MEM_TO_REG ? MEM_WB_MEM_DATA : MEM_WB_ALU_RESULT))) :
+         (forward_b == 2'b10) ? (ID_EX_ALU_SRC ? ID_EX_IMM : (EX_MEM_JUMP ? (EX_MEM_PC + 4) : EX_MEM_ALU_RESULT)) :
+         (ID_EX_ALU_SRC ? ID_EX_IMM : ID_EX_RS2);  // alu_in2 can be immediate while alu_in1 is not
+`endif
 
     // Accumulator forwarding: DOTP reads rd as an operand, but rd is not in the
     // rs1/rs2 fields, so the forwarding unit (which only compares those two address

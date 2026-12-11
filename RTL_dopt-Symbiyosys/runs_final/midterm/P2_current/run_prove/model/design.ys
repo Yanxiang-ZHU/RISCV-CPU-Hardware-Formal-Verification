@@ -1,0 +1,7 @@
+# running in run_prove/src/
+read_verilog -formal -sv control_unit.v control_unit_base.v p2_audit_miter.sv
+prep -top p2_audit_miter
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

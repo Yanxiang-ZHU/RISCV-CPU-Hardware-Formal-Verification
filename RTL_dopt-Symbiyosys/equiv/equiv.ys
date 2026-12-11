@@ -1,0 +1,22 @@
+
+# Machine-checkable equivalence: the real core vs the formal monitored core with
+# its 30 monitor ports and 29 monitor assignments removed.
+# If this reports "Equivalence successfully proven", every P3/P4/P5 result that
+# was obtained against myCPU_p4.v transfers to myCPU.v.
+read_verilog -sv -I../src ../src/myCPU.v
+read_verilog -sv -I../src myCPU_p4_equiv.v
+read_verilog -sv -I../src ../src/alu.v ../src/control_unit.v ../src/register_file.v
+read_verilog -sv -I../src ../src/immediate_gen.v ../src/forwarding_unit.v
+read_verilog -sv -I../src ../src/hazard_detection_unit.v ../src/branch_predictor.v
+
+hierarchy -check
+proc; opt -full
+memory -nomap; opt -full
+
+equiv_make myCPU myCPU_p4_equiv equiv
+prep -top equiv
+opt -full
+
+equiv_simple -seq 5
+equiv_induct -seq 5
+equiv_status -assert

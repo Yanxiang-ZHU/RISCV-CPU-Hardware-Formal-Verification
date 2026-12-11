@@ -1,0 +1,112 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.70+219 (git sha1 5053d0e26, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+
+-- Executing script file `design_smt2.ys' --
+
+1. Executing RTLIL frontend.
+Input filename: design_prep.il
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `p2_audit_miter'. Setting top module to p2_audit_miter.
+
+2.1. Analyzing design hierarchy..
+Top module:  \p2_audit_miter
+Used module:     \control_unit
+
+2.2. Analyzing design hierarchy..
+Top module:  \p2_audit_miter
+Used module:     \control_unit
+Removing unused module `\control_unit_base'.
+Removed 1 unused modules.
+Module p2_audit_miter directly or indirectly contains formal properties -> setting "keep" attribute.
+
+3. Executing FORMALFF pass.
+
+4. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+5. Printing statistics.
+
+=== control_unit ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       59 wires
+      170 wire bits
+       21 public wires
+       94 public wire bits
+       17 ports
+       74 port bits
+       53 cells
+        2   $anyseq
+       18   $eq
+        1   $logic_not
+       13   $mux
+       12   $pmux
+        7   $reduce_or
+
+=== p2_audit_miter ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       35 wires
+       92 wire bits
+       26 public wires
+       83 public wire bits
+        1 ports
+       32 port bits
+       19 cells
+        6   $cover
+        4   $eq
+        5   $logic_and
+        2   $logic_not
+        2   $reduce_bool
+        1 submodules
+        1   control_unit
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+       72 p2_audit_miter
+       53 control_unit
+
+        +----------Count including submodules.
+        | 
+       94 wires
+      262 wire bits
+       47 public wires
+      177 public wire bits
+       18 ports
+      106 port bits
+        - memories
+        - memory bits
+        - processes
+       72 cells
+        2   $anyseq
+        6   $cover
+       22   $eq
+        5   $logic_and
+        3   $logic_not
+       13   $mux
+       12   $pmux
+        2   $reduce_bool
+        7   $reduce_or
+        1 submodules
+        1   control_unit
+
+6. Executing SMT2 backend.
+
+6.1. Executing BMUXMAP pass.
+
+6.2. Executing DEMUXMAP pass.
+Creating SMT-LIBv2 representation of module control_unit.
+Creating SMT-LIBv2 representation of module p2_audit_miter.
+
+End of script. Logfile hash: 24a3e5de45
+Yosys 0.70+219 (git sha1 5053d0e26, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)
+Time spent: 11% 2x write_smt2 (0 sec), 11% 2x read_rtlil (0 sec), ...

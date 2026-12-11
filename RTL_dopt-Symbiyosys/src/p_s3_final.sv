@@ -177,4 +177,23 @@ module p_s3_final (
                      && (m_ex_mem_rs2 != g_rs2val_exmem));
 `endif
 
+
+`ifdef G_S4_WB
+    // S4: the debug bus must describe one slot.  debug_wb_ena / pc / reg /
+    // value come from MEM_WB; debug_wb_have_inst comes from WB_*, which is one
+    // register older.  The stall/flush flags are latched at the *same* edge the
+    // bubble is created, so they travel one stage ahead of the slot they mark
+    // and WB_STALL lands on the MEM/WB slot -- but that has to be checked, not
+    // assumed, and the reset path differs.  Two statements:
+    //   (a) a bubble at MEM/WB must not be presented as a retiring instruction;
+    //   (b) whenever the bus says a writeback is happening, the bus must also
+    //       say an instruction is present.
+    always @* assert (!running || !g_bub_memwb || !wb_have_inst);
+    always @* assert (!running || !wb_ena || wb_have_inst);
+    always @* assert (!running || !wb_have_inst || !g_bub_memwb);
+    always @* cover (running && g_bub_memwb && wb_have_inst);   // CEX (a)
+    always @* cover (running && wb_ena && !wb_have_inst);       // CEX (b)
+    always @* cover (running && wb_have_inst && !wb_ena);
+`endif
+
 endmodule

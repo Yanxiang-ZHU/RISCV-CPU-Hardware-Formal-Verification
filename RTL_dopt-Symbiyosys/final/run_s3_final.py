@@ -31,6 +31,8 @@ GROUPS = [
     ("S3_fwd_pinned",      ["G_S3_FWD", "CONCRETE_STORE"], 12),
     ("S3_store_free",      ["G_S3_STORE"], 12),
     ("S3_store_pinned",    ["G_S3_STORE", "CONCRETE_STORE"], 12),
+    ("S4_wb_free",         ["G_S4_WB"], 12),
+    ("S4_wb_pinned",       ["G_S4_WB", "CONCRETE_STORE"], 12),
 ]
 
 

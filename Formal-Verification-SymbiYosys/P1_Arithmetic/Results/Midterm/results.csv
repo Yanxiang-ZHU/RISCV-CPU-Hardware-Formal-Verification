@@ -1,0 +1,10 @@
+experiment,scope,mode,depth,defines,verdict,failing_property,cex_step,covers_reached,covers_unreached,witness,seconds,sources,vcd,log,note
+P1_prove,core,bmc,1,-,PASS,,,0,,,0.8,alu.v=9464bd46a29ff3f8;golden_dotp.v=a359b45609fde765;p1_miter.v=5cf8e31f3dc52853,,logs/P1_prove.log,
+P1_cover,core,cover,1,-,PASS,,,2,,,0.6,alu.v=9464bd46a29ff3f8;golden_dotp.v=a359b45609fde765;p1_miter.v=5cf8e31f3dc52853,runs/P1_cover/run_cover/engine_0/trace0.vcd,logs/P1_cover.log,
+MUT_A1_zero_ext,mutation,bmc,1,-,FAIL,p1_miter.v:41.15-41.29,0,,,,0.6,alu=277c60b93d13d3d5,,logs/MUT_A1_zero_ext.log,
+MUT_A2_acc_dropped,mutation,bmc,1,-,FAIL,p1_miter.v:41.15-41.29,0,,,,0.6,alu=855970144d7e44dc,,logs/MUT_A2_acc_dropped.log,
+MUT_A3_lane_shift,mutation,bmc,1,-,FAIL,p1_miter.v:41.15-41.29,0,,,,0.6,alu=c86b2c606f59e9ab,,logs/MUT_A3_lane_shift.log,
+MUT_A4_trunc24,mutation,bmc,1,-,PASS,,,,,,0.8,alu=867f969904ecbb34,,logs/MUT_A4_trunc24.log,
+MUT_A5_trunc16,mutation,bmc,1,-,FAIL,p1_miter.v:41.15-41.29,0,,,,0.8,alu=021f00c494f4ca53,,logs/MUT_A5_trunc16.log,
+MUT_A6_swap_xy,mutation,bmc,1,-,PASS,,,,,,0.8,alu=09b96ef058b9081d,,logs/MUT_A6_swap_xy.log,
+MUT_A7_unsigned_mul,mutation,bmc,1,-,FAIL,p1_miter.v:41.15-41.29,0,,,,0.6,alu=4a3524c2f855f224,,logs/MUT_A7_unsigned_mul.log,

@@ -1,0 +1,31 @@
+Info: [VCS_SAVE_RESTORE_INFO] ASLR (Address Space Layout Randomization) is detected on the machine. To enable $save functionality, ASLR will be switched off and simv re-executed.
+Please use '-no_save' simv switch to avoid re-execution or '-suppress=ASLR_DETECTED_INFO' to suppress this message.
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version U-2023.03-SP2-1_Full64; Runtime version U-2023.03-SP2-1_Full64;  Dec 11 02:06 2026
+PRE  t=15000 stall=0 flush=0 load=0 ID=00000000 EX=00000000
+POST t=16000 stall=0 flush=0 load=0 ID=00002283 EX=00000000
+PRE  t=25000 stall=0 flush=0 load=0 ID=00002283 EX=00000000
+POST t=26000 stall=1 flush=0 load=1 ID=0020828b EX=00002283
+PRE  t=35000 stall=1 flush=0 load=1 ID=0020828b EX=00002283
+POST t=36000 stall=0 flush=0 load=0 ID=0020828b EX=00002283
+PRE  t=45000 stall=0 flush=0 load=0 ID=0020828b EX=00002283
+POST t=46000 stall=0 flush=0 load=0 ID=00000013 EX=0020828b
+PRE  t=55000 stall=0 flush=0 load=0 ID=00000013 EX=0020828b
+POST t=56000 stall=0 flush=0 load=0 ID=00000013 EX=00000013
+PRE  t=65000 stall=0 flush=0 load=0 ID=00000013 EX=00000013
+POST t=66000 stall=0 flush=0 load=0 ID=00000013 EX=00000013
+PRE  t=75000 stall=0 flush=0 load=0 ID=00000013 EX=00000013
+POST t=76000 stall=0 flush=0 load=0 ID=00000013 EX=00000013
+PRE  t=85000 stall=0 flush=0 load=0 ID=00000013 EX=00000013
+POST t=86000 stall=0 flush=0 load=0 ID=00000013 EX=00000013
+PRE  t=95000 stall=0 flush=0 load=0 ID=00000013 EX=00000013
+POST t=96000 stall=0 flush=0 load=0 ID=00000013 EX=00000013
+PRE  t=105000 stall=0 flush=0 load=0 ID=00000013 EX=00000013
+POST t=106000 stall=0 flush=0 load=0 ID=00000013 EX=00000013
+$finish called from file "j10_sim.sv", line 21.
+$finish at simulation time               112000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 112000 ps
+CPU Time:      0.310 seconds;       Data structure size:   0.0Mb
+Fri Dec 11 02:06:30 2026

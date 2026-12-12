@@ -1,0 +1,10 @@
+Reconstructed from user-pasted terminal output in conversation (not a raw server file).
+J19: 111 properties; assertions 39, proven 38, CEX 0, undetermined 1; covers 72, unreachable 5, covered 67. time_limit. Repeat proof thread 2 shutdown [120.16 s]; ICD005 time_limit expiration; no new result. GUI bound (64), time 119.9 s. J10_FINAL: 4/4 proven, 7/8 covered, persistent stall unreachable.
+VCS U-2023.03-SP2-1_Full64, J10 simulation:
+PRE  t=25000 stall=0 flush=0 load=0 ID=00002283 EX=00000000
+POST t=26000 stall=1 flush=0 load=1 ID=0020828b EX=00002283
+PRE  t=35000 stall=1 flush=0 load=1 ID=0020828b EX=00002283
+POST t=36000 stall=0 flush=0 load=0 ID=0020828b EX=00002283
+PRE  t=45000 stall=0 flush=0 load=0 ID=0020828b EX=00002283
+POST t=46000 stall=0 flush=0 load=0 ID=00000013 EX=0020828b
+Simulation finished at 112000 ps; CPU time 0.310 s. Compilation warned of unconnected CPU ports (TFIPC); full original log is not an uploaded text file.

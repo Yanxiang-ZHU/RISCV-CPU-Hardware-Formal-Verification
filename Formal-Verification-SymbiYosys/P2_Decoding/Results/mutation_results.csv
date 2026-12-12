@@ -1,0 +1,6 @@
+mutant,module,change,expected_class,formal,failing_property,cex_step,seconds,sim,sim_detail,src_sha256,log
+C1_alu_src,cu,decode sets alu_src = 1,real,FAIL,p2_a5_bad_funct7,0,0.6,detected,10 errors,efc0d362491cb39b,logs/MUT_C1_alu_src.log
+C2_no_writeback,cu,decode drops reg_write,real,FAIL,p2_a3_legal_tuple,0,0.6,detected,3 errors,c1a28e0f4482a6af,logs/MUT_C2_no_writeback.log
+C3_illegal_wb,cu,default case asserts reg_write,real,FAIL,p2_a5_bad_funct7,0,0.6,pass,,a23289723742e591,logs/MUT_C3_illegal_wb.log
+C4_rs_swap,cu,rs1/rs2 taken from the wrong bits,real,FAIL,p2_a5_bad_funct7,0,0.6,pass,,af8ac573ef715cae,logs/MUT_C4_rs_swap.log
+C5_spurious_load,cu,decode sets mem_read,real,FAIL,p2_a5_bad_funct7,0,0.6,pass,,a6729c5f4a65e142,logs/MUT_C5_spurious_load.log

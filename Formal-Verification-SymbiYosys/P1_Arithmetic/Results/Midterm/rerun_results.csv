@@ -1,0 +1,3 @@
+experiment,title,mode,depth,defines,verdict,failing_property,cex_depth,covers_reached,covers_unreached,witness,seconds,src_hashes,vcd,log
+P1_prove,"P1 arithmetic equivalence, 2^96 operand triples",bmc,1,-,PASS,,,0,,,0.8,alu.v=9464bd46a29ff3f8;golden_dotp.v=a359b45609fde765;p1_miter.v=5cf8e31f3dc52853,,logs/P1_prove.log
+P1_cover,P1 non-vacuity covers,cover,1,-,PASS,,,2,,,0.6,alu.v=9464bd46a29ff3f8;golden_dotp.v=a359b45609fde765;p1_miter.v=5cf8e31f3dc52853,runs/P1_cover/run_cover/engine_0/trace0.vcd,logs/P1_cover.log

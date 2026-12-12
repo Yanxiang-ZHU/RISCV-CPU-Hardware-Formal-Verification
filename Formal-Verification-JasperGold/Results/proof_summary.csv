@@ -1,0 +1,19 @@
+﻿experiment,property,scope,assertions,proven,cex,undetermined,covers_total,covers_reached,reported_wall_seconds,evidence_notes
+J01,P1,midterm arithmetic,1,1,0,0,4,4,302.587,midterm PDF; final run hash/config pending
+J02,P1,signedness mutant,1,0,1,0,4,4,,midterm PDF; artificial mutation
+J04,P2,original decoder,3,1,2,0,4,4,,midterm PDF
+J06,P2,partial repair,3,2,1,0,4,4,,midterm PDF
+J07,P2,full candidate,3,3,0,0,4,4,,midterm PDF
+J09,P2,legacy isolation,2,2,0,0,4,4,,midterm PDF
+J10,P4,stall with added recovery cover,4,4,0,0,9,8,,screenshot; diagnostics excluded; later full model run separate
+J12,P4,forwarding baseline,10,8,2,0,26,22,,screenshot; two vacuous passes
+J12_FIX,P4,forwarding repair,10,10,0,0,26,22,,screenshot; two vacuous passes
+J13,P3/P5,monolithic,13,9,0,4,24,23,120.08,raw log; time limit
+J14,P3/P5,compositional,18,18,0,0,30,29,28.68,raw log
+J15,P3/P5,squash,21,21,0,0,34,33,30.24,raw log; RF storage checker omitted
+J16,P3,RF standalone,66,66,0,0,67,67,3.21,raw log; arbitrary initial state
+J17,P2,decoder partial baseline,7,4,3,0,13,13,,screenshot
+J17_FIX,P2,decoder repair,7,7,0,0,13,13,,screenshot
+J18,P3/P4/P5,final CPU integration,38,38,0,0,71,66,50.25,raw log; two vacuous passes
+J19,P5,direct liveness incremental only,1,0,0,1,1,1,120.16,chat log excerpt; repeated timeout; bound 64 not proof
+J10_FINAL,P4,stall regression,4,4,0,0,8,7,,screenshot

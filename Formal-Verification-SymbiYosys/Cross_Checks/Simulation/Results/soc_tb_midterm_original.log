@@ -1,0 +1,85 @@
+
+
+===== vvp run =====
+WARNING: D:/temp/regress_midterm_core/memory.v:15: $readmemh(dhrystone.hex): Not enough words in the file for the requested range [0:262143].
+WARNING: D:/temp/regress_midterm_core/memory.v:36: $readmemh(dhrystone.hex): Not enough words in the file for the requested range [0:262143].
+VCD info: dumpfile dotp.vcd opened for output.
+---- reset released, running DOTP program ----
+  [75000] retire  pc=00000000  x1  <= f0020000
+  [85000] retire  pc=00000004  x1  <= f0020304
+  [95000] retire  pc=00000008  x2  <= 05020000
+  [105000] retire  pc=0000000c  x2  <= 0501ff02
+  [115000] retire  pc=00000010  x3  <= ffffffb7
+  [125000] retire  pc=00000014  x3  <= ffffff6e
+  [135000] retire  pc=00000018  x1  <= f00202bb
+  [145000] retire  pc=0000001c  x5  <= 0000002a
+  [155000] retire  pc=00000020  (no writeback)
+  [165000] retire  pc=00000024  x3  <= 0000002a
+  [185000] retire  pc=00000028  x3  <= ffffff50
+  [195000] retire  pc=0000002c  x6  <= 00000003
+  [205000] retire  pc=00000030  x7  <= ffffff26
+  [215000] retire  pc=00000034  x6  <= 00000002
+  [225000] retire  pc=00000038  (no writeback)
+  [245000] retire  pc=00000030  x7  <= fffffe4c
+  [255000] retire  pc=00000034  x6  <= 00000001
+  [265000] retire  pc=00000038  (no writeback)
+  [275000] retire  pc=00000030  x7  <= fffffd72
+  [285000] retire  pc=00000034  x6  <= 00000000
+  [295000] retire  pc=00000038  (no writeback)
+  [315000] retire  pc=0000003c  x0  <= 00000040
+  [335000] retire  pc=0000003c  x0  <= 00000040
+  [355000] retire  pc=0000003c  x0  <= 00000040
+  [375000] retire  pc=0000003c  x0  <= 00000040
+  [395000] retire  pc=0000003c  x0  <= 00000040
+  [415000] retire  pc=0000003c  x0  <= 00000040
+  [435000] retire  pc=0000003c  x0  <= 00000040
+  [455000] retire  pc=0000003c  x0  <= 00000040
+  [475000] retire  pc=0000003c  x0  <= 00000040
+  [495000] retire  pc=0000003c  x0  <= 00000040
+  [515000] retire  pc=0000003c  x0  <= 00000040
+  [535000] retire  pc=0000003c  x0  <= 00000040
+  [555000] retire  pc=0000003c  x0  <= 00000040
+  [575000] retire  pc=0000003c  x0  <= 00000040
+  [595000] retire  pc=0000003c  x0  <= 00000040
+  [615000] retire  pc=0000003c  x0  <= 00000040
+  [635000] retire  pc=0000003c  x0  <= 00000040
+  [655000] retire  pc=0000003c  x0  <= 00000040
+  [675000] retire  pc=0000003c  x0  <= 00000040
+  [695000] retire  pc=0000003c  x0  <= 00000040
+  [715000] retire  pc=0000003c  x0  <= 00000040
+  [735000] retire  pc=0000003c  x0  <= 00000040
+  [755000] retire  pc=0000003c  x0  <= 00000040
+  [775000] retire  pc=0000003c  x0  <= 00000040
+  [795000] retire  pc=0000003c  x0  <= 00000040
+  [815000] retire  pc=0000003c  x0  <= 00000040
+  [835000] retire  pc=0000003c  x0  <= 00000040
+  [855000] retire  pc=0000003c  x0  <= 00000040
+  [875000] retire  pc=0000003c  x0  <= 00000040
+  [895000] retire  pc=0000003c  x0  <= 00000040
+  [915000] retire  pc=0000003c  x0  <= 00000040
+  [935000] retire  pc=0000003c  x0  <= 00000040
+  [955000] retire  pc=0000003c  x0  <= 00000040
+  [975000] retire  pc=0000003c  x0  <= 00000040
+  [995000] retire  pc=0000003c  x0  <= 00000040
+  [1015000] retire  pc=0000003c  x0  <= 00000040
+  [1035000] retire  pc=0000003c  x0  <= 00000040
+  [1055000] retire  pc=0000003c  x0  <= 00000040
+  [1075000] retire  pc=0000003c  x0  <= 00000040
+  [1095000] retire  pc=0000003c  x0  <= 00000040
+  [1115000] retire  pc=0000003c  x0  <= 00000040
+  [1135000] retire  pc=0000003c  x0  <= 00000040
+  [1155000] retire  pc=0000003c  x0  <= 00000040
+  [1175000] retire  pc=0000003c  x0  <= 00000040
+  [1195000] retire  pc=0000003c  x0  <= 00000040
+  [1215000] retire  pc=0000003c  x0  <= 00000040
+  [1235000] retire  pc=0000003c  x0  <= 00000040
+  [1255000] retire  pc=0000003c  x0  <= 00000040
+  [1275000] retire  pc=0000003c  x0  <= 00000040
+  [1295000] retire  pc=0000003c  x0  <= 00000040
+  [1315000] retire  pc=0000003c  x0  <= 00000040
+  [1335000] retire  pc=0000003c  x0  <= 00000040
+  [1355000] retire  pc=0000003c  x0  <= 00000040
+  [1375000] retire  pc=0000003c  x0  <= 00000040
+  [1395000] retire  pc=0000003c  x0  <= 00000040
+  [1415000] retire  pc=0000003c  x0  <= 00000040
+  [14350

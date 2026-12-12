@@ -1,0 +1,6 @@
+experiment,scope,mode,depth,defines,verdict,failing_property,cex_step,covers_reached,covers_unreached,witness,seconds,sources,vcd,log,note
+P3a_P4_orig,core,bmc,10,-,FAIL,p3_p4_top.sv:144.87-145.86,5,0,,,21.5,myCPU_p4.v=d2bd38feff3af4d1;p3_p4_top.sv=a8368f5cdef3f0fd,runs/P3a_P4_orig/run_prove/engine_0/trace.vcd,logs/P3a_P4_orig.log,
+P3a_P4_s2fix,core,bmc,10,-DS2_FIX,PASS,,,0,,,19.1,myCPU_p4.v=d2bd38feff3af4d1;p3_p4_top.sv=a8368f5cdef3f0fd,,logs/P3a_P4_s2fix.log,
+P3a_P4_cover,core,cover,10,-DS2_FIX,PASS,,,11,,,56.1,myCPU_p4.v=d2bd38feff3af4d1;p3_p4_top.sv=a8368f5cdef3f0fd,runs/P3a_P4_cover/run_cover/engine_0/trace0.vcd,logs/P3a_P4_cover.log,
+P4_acc_buggy,core,bmc,9,-DDOTP_NO_ACC_FWD -DCONCRETE_PROGRAM,FAIL,p4_top.sv:113.76-117.88,6,0,,,39.0,myCPU_p4.v=d2bd38feff3af4d1;p4_top.sv=de20fa6088706904,runs/P4_acc_buggy/run_prove/engine_0/trace.vcd,logs/P4_acc_buggy.log,
+P4_acc_fixed,core,bmc,9,-DCONCRETE_PROGRAM,PASS,,,0,,,14.4,myCPU_p4.v=d2bd38feff3af4d1;p4_top.sv=de20fa6088706904,,logs/P4_acc_fixed.log,

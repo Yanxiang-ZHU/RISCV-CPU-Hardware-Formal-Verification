@@ -1,0 +1,46 @@
+
+%Error-PINNOTFOUND: mySoC\myCPU.v:183:26: Pin not found: 'EX_MEM_MEM_READ'
+  183 |                         .EX_MEM_MEM_READ(EX_MEM_MEM_READ),
+      |                          ^~~~~~~~~~~~~~~
+                                        : ... Location of instance's module declaration
+    4 | module forwarding_unit(
+      |        ^~~~~~~~~~~~~~~
+                    ... For error description see https://verilator.org/warn/PINNOTFOUND?v=5.053
+%Error-PINNOTFOUND: mySoC\myCPU.v:198:32: Pin not found: 'branch_target'
+                                        : ... Suggested alternative: 'branch_taken'
+  198 |                               .branch_target(branch_target),
+      |                                ^~~~~~~~~~~~~
+                                        : ... Location of instance's module declaration
+    3 | module hazard_detection_unit(
+      |        ^~~~~~~~~~~~~~~~~~~~~
+%Error-PINNOTFOUND: mySoC\myCPU.v:199:32: Pin not found: 'ID_EX_PREDICTED_TARGET'
+  199 |                               .ID_EX_PREDICTED_TARGET(ID_EX_PREDICTED_TARGET),
+      |                                ^~~~~~~~~~~~~~~~~~~~~~
+                                        : ... Location of instance's module declaration
+    3 | module hazard_detection_unit(
+      |        ^~~~~~~~~~~~~~~~~~~~~
+%Error-PINNOTFOUND: mySoC\myCPU.v:201:32: Pin not found: 'ID_EX_PREDICTED_TAKEN'
+  201 |                               .ID_EX_PREDICTED_TAKEN(ID_EX_PREDICTED_TAKEN),
+      |                                ^~~~~~~~~~~~~~~~~~~~~
+                                        : ... Location of instance's module declaration
+    3 | module hazard_detection_unit(
+      |        ^~~~~~~~~~~~~~~~~~~~~
+%Error-PINNOTFOUND: mySoC\myCPU.v:202:32: Pin not found: 'ID_EX_BRANCH'
+  202 |                               .ID_EX_BRANCH(ID_EX_BRANCH),
+      |                                ^~~~~~~~~~~~
+                                        : ... Location of instance's module declaration
+    3 | module hazard_detection_unit(
+      |        ^~~~~~~~~~~~~~~~~~~~~
+%Error-PINNOTFOUND: mySoC\myCPU.v:203:32: Pin not found: 'mem_write'
+  203 |                               .mem_write(mem_write),
+      |                                ^~~~~~~~~
+                                        : ... Location of instance's module declaration
+    3 | module hazard_detection_unit(
+      |        ^~~~~~~~~~~~~~~~~~~~~
+%Error-PINNOTFOUND: mySoC\myCPU.v:204:32: Pin not found: 'rd'
+  204 |                               .rd(rd),
+      |                                ^~
+                                        : ... Location of instance's module declaration
+    3 | module hazard_detection_unit(
+      |        ^~~~~~~~~~~~~~~~~~~~~
+%Error: Exiting due to 7 error(s)

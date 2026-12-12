@@ -1,0 +1,287 @@
+
+Can't locate Pod/Usage.pm in @INC (you may need to install the Pod::Usage module) (@INC entries checked: D /tools/perl5 /usr/lib/perl5/site_perl /usr/share/perl5/site_perl /usr/lib/perl5/vendor_perl /usr/share/perl5/vendor_perl /usr/lib/perl5/core_perl /usr/share/perl5/core_perl) at D:\tools\oss-cad-suite\bin\verilator line 17.
+BEGIN failed--compilation aborted at D:\tools\oss-cad-suite\bin\verilator line 17.
+make: *** [makefile:9: build] Error 2
+
+===== run_all_tests.py =====
+
+
+==================== Testing add ====================
+==================== add END ==================== 
+
+
+==================== Testing addi ====================
+==================== addi END ==================== 
+
+
+==================== Testing and ====================
+==================== and END ==================== 
+
+
+==================== Testing andi ====================
+==================== andi END ==================== 
+
+
+==================== Testing auipc ====================
+==================== auipc END ==================== 
+
+
+==================== Testing beq ====================
+==================== beq END ==================== 
+
+
+==================== Testing bge ====================
+==================== bge END ==================== 
+
+
+==================== Testing bgeu ====================
+==================== bgeu END ==================== 
+
+
+==================== Testing blt ====================
+==================== blt END ==================== 
+
+
+==================== Testing bltu ====================
+==================== bltu END ==================== 
+
+
+==================== Testing bne ====================
+==================== bne END ==================== 
+
+
+==================== Testing jal ====================
+==================== jal END ==================== 
+
+
+==================== Testing jalr ====================
+==================== jalr END ==================== 
+
+
+==================== Testing lb ====================
+==================== lb END ==================== 
+
+
+==================== Testing lbu ====================
+==================== lbu END ==================== 
+
+
+==================== Testing lh ====================
+==================== lh END ==================== 
+
+
+==================== Testing lhu ====================
+==================== lhu END ==================== 
+
+
+==================== Testing lui ====================
+==================== lui END ==================== 
+
+
+==================== Testing lw ====================
+==================== lw END ==================== 
+
+
+==================== Testing or ====================
+==================== or END ==================== 
+
+
+==================== Testing ori ====================
+==================== ori END ==================== 
+
+
+==================== Testing sb ====================
+==================== sb END ==================== 
+
+
+==================== Testing sh ====================
+==================== sh END ==================== 
+
+
+==================== Testing simple ====================
+==================== simple END ==================== 
+
+
+==================== Testing sll ====================
+==================== sll END ==================== 
+
+
+==================== Testing slli ====================
+==================== slli END ==================== 
+
+
+==================== Testing slt ====================
+==================== slt END ==================== 
+
+
+==================== Testing slti ====================
+==================== slti END ==================== 
+
+
+==================== Testing sltiu ====================
+==================== sltiu END ==================== 
+
+
+==================== Testing sltu ====================
+==================== sltu END ==================== 
+
+
+==================== Testing sra ====================
+==================== sra END ==================== 
+
+
+==================== Testing srai ====================
+==================== srai END ==================== 
+
+
+==================== Testing srl ====================
+==================== srl END ==================== 
+
+
+==================== Testing srli ====================
+==================== srli END ==================== 
+
+
+==================== Testing start ====================
+==================== start END ==================== 
+
+
+==================== Testing sub ====================
+==================== sub END ==================== 
+
+
+==================== Testing sw ====================
+==================== sw END ==================== 
+
+
+==================== Testing xor ====================
+==================== xor END ==================== 
+
+
+==================== Testing xori ====================
+==================== xori END ==================== 
+
+
+==================== SUMMARY ==================== 
+Passed Tests:
+
+Failed Tests:
+add, addi, and, andi, auipc, beq, bge, bgeu, blt, bltu, bne, jal, jalr, lb, lbu, lh, lhu, lui, lw, or, ori, sb, sh, simple, sll, slli, slt, slti, sltiu, sltu, sra, srai, srl, srli, start, sub, sw, xor, xori
+
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC add, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC addi, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC and, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC andi, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC auipc, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC beq, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC bge, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC bgeu, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC blt, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC bltu, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC bne, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC jal, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC jalr, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC lb, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC lbu, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC lh, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC lhu, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC lui, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC lw, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC or, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC ori, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC sb, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC sh, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC simple, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC sll, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC slli, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC slt, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC slti, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC sltiu, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC sltu, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC sra, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC srai, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC srl, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC srli, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC start, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC sub, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC sw, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC xor, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2
+process_begin: CreateProcess(NULL, ./obj_dir/VminiRV_SoC xori, ...) failed.
+make (e=2): ϵͳ�Ҳ���ָ�����ļ���
+make: *** [makefile:16: run_for_python] Error 2

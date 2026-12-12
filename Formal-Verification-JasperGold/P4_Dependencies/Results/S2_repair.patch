@@ -1,0 +1,21 @@
+--- ../J12/rtl/myCPU.v	2026-12-11 02:08:36.456946000 -0500
++++ rtl/myCPU.v	2026-12-11 02:15:22.084897000 -0500
+@@ -226,10 +226,14 @@
+ 
+     wire [31:0] alu_in1 = (ID_EX_ALU_PC_SELECT) ? ID_EX_PC : forwarded_rs1;
+ 
+-    wire [31:0] alu_in2 = (forward_b == 2'b00) ? (ID_EX_ALU_SRC ? ID_EX_IMM : ID_EX_RS2) :
+-         (forward_b == 2'b01) ? (ID_EX_ALU_SRC ? ID_EX_IMM : (MEM_WB_MEM_TO_REG ? MEM_WB_MEM_DATA : MEM_WB_ALU_RESULT)) :
+-         (forward_b == 2'b10) ? (ID_EX_ALU_SRC ? ID_EX_IMM : EX_MEM_ALU_RESULT) :
+-         (ID_EX_ALU_SRC ? ID_EX_IMM : ID_EX_RS2);  // alu_in2 can be immediate while alu_in1 is not
++    wire [31:0] alu_in2 =
++        ID_EX_ALU_SRC ? ID_EX_IMM :
++        (forward_b == 2'b01) ? wb_value :
++        (forward_b == 2'b10) ?
++            (EX_MEM_JUMP ? (EX_MEM_PC + 32'd4) :
++             EX_MEM_MEM_TO_REG ? mem_data :
++             EX_MEM_ALU_RESULT) :
++        ID_EX_RS2;  // alu_in2 can be immediate while alu_in1 is not
+ 
+     // Accumulator forwarding: DOTP reads rd as an operand, but rd is not in the
+     // rs1/rs2 fields, so the forwarding unit (which only compares those two address

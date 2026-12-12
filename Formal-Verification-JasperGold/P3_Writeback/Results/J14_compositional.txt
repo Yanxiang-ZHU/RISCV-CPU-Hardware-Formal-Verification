@@ -1,0 +1,132 @@
+INFO (IRS029): Starting reset analysis: phase 1 of 4.
+INFO (IRS030): Running reset analysis: phase 2 of 4.
+INFO (IRS031): Running reset analysis: phase 3 of 4.
+INFO (IRS020): Starting the reset analysis simulation with a limit of 100 iterations (phase 4 of 4).
+INFO (IRS024): Reset iterations 0 to 7 analyzed.
+INFO (IRS018): Reset analysis simulation executed for 6 iterations. Assigned values for 17071 of 18259 design flops, 0 of 0 design latches, 70 of 70 internal elements.
+INFO (IRS039): Reset analysis complete.
+INFO (IPF031): Settings used for proof thread 0:
+    orchestration                 = on
+    time_limit                    = 120s
+    per_property_time_limit       = 1s * 10 ^ scan
+    engine_mode                   = auto
+    proofgrid_per_engine_max_jobs = 1
+    max engine jobs               = auto
+    proofgrid_mode                = local
+    proofgrid_restarts            = 10
+INFO (IPF057): 0.0.PRE: The property "j14_top.dut.checker_inst.p5_id_to_ex_progress" was proven in 0.00 s.
+INFO (IPF057): 0.0.PRE: The property "j14_top.dut.checker_inst.p5_ex_to_mem_progress" was proven in 0.00 s.
+INFO (IPF057): 0.0.PRE: The property "j14_top.dut.checker_inst.p5_mem_to_wb_progress" was proven in 0.00 s.
+INFO (IPF057): 0.0.PRE: The property ":noDeadEnd" was proven in 0.00 s.
+    Use check_assumptions -show -dead_end to show this property in the property table.
+INFO (IPF057): 0.0.PRE: The property ":noConflict" was proven in 0.00 s.
+    Use check_assumptions -show to show this property in the property table.
+INFO (IPF047): 0.0.PRE: The cover property ":live" was covered in 1 cycles in 0.00 s.
+    Use check_assumptions -show -live to show this property in the property table.
+INFO (IPF057): 0.0.N: The property "j14_top.dut.RF.rf_check.p3_rf_x0_rs1" was proven in 0.05 s.
+INFO (IPF057): 0.0.Hp: The property "j14_top.dut.RF.rf_check.p3_rf_x0_rs2" was proven in 0.31 s.
+INFO (IPF057): 0.0.Hp: The property "j14_top.dut.RF.rf_check.p3_rf_x0_acc" was proven in 0.31 s.
+INFO (IPF047): 0.0.Ht: The cover property "j14_top.dut.RF.rf_check.p3_rf_x0_rs1:precondition1" was covered in 2 cycles in 0.78 s.
+INFO (IPF047): 0.0.Ht: The cover property "j14_top.dut.RF.rf_check.p3_rf_x0_rs2:precondition1" was covered in 2 cycles in 0.78 s.
+INFO (IPF047): 0.0.Ht: The cover property "j14_top.dut.RF.rf_check.p3_rf_x0_acc:precondition1" was covered in 2 cycles in 0.78 s.
+INFO (IPF047): 0.0.Ht: The cover property "j14_top.dut.checker_inst.p5_id_to_ex_progress:precondition1" was covered in 4 cycles in 0.95 s.
+INFO (IPF047): 0.0.Ht: The cover property "j14_top.dut.checker_inst.p5_bounded_completion:precondition1" was covered in 4 cycles in 0.95 s.
+INFO (IPF047): 0.0.Ht: The cover property "j14_top.dut.checker_inst.c_accept" was covered in 4 cycles in 0.95 s.
+INFO (IPF047): 0.0.Ht: The cover property "j14_top.dut.checker_inst.p3_ex_identity:precondition1" was covered in 6 cycles in 1.00 s.
+INFO (IPF047): 0.0.Ht: The cover property "j14_top.dut.checker_inst.p3_ex_control:precondition1" was covered in 6 cycles in 1.00 s.
+INFO (IPF047): 0.0.Ht: The cover property "j14_top.dut.checker_inst.p5_ex_to_mem_progress:precondition1" was covered in 6 cycles in 1.00 s.
+INFO (IPF047): 0.0.Ht: The cover property "j14_top.dut.checker_inst.c_ex" was covered in 6 cycles in 1.00 s.
+INFO (IPF047): 0.0.Ht: The cover property "j14_top.dut.checker_inst.p3_squash_control:precondition1" was covered in 6 cycles in 1.08 s.
+INFO (IPF047): 0.0.Ht: The cover property "j14_top.dut.checker_inst.c_squash" was covered in 6 cycles in 1.08 s.
+INFO (IPF047): 0.0.Ht: The cover property "j14_top.dut.checker_inst.p3_mem_identity:precondition1" was covered in 8 cycles in 1.13 s.
+INFO (IPF047): 0.0.Ht: The cover property "j14_top.dut.checker_inst.c_consecutive" was covered in 8 cycles in 1.13 s.
+INFO (IPF047): 0.0.Ht: The cover property "j14_top.dut.checker_inst.p3_mem_transport:precondition1" was covered in 8 cycles in 1.13 s.
+INFO (IPF047): 0.0.Ht: The cover property "j14_top.dut.checker_inst.p5_mem_to_wb_progress:precondition1" was covered in 8 cycles in 1.13 s.
+INFO (IPF047): 0.0.Ht: The cover property "j14_top.dut.checker_inst.c_mem" was covered in 8 cycles in 1.13 s.
+INFO (IPF047): 0.0.Ht: The cover property "j14_top.dut.checker_inst.c_consecutive_same_rd" was covered in 8 cycles in 1.18 s.
+INFO (IPF047): 0.0.AM: The cover property "j14_top.dut.RF.rf_check.c_rf_attempt_x0_write" was covered in 9 cycles in 0.30 s.
+INFO (IPF047): 0.0.Ht: The cover property "j14_top.dut.checker_inst.p3_wb_identity:precondition1" was covered in 9 cycles in 1.27 s.
+INFO (IPF047): 0.0.Ht: The cover property "j14_top.dut.checker_inst.p3_wb_x0:precondition1" was covered in 9 cycles in 1.27 s.
+INFO (IPF047): 0.0.Ht: The cover property "j14_top.dut.checker_inst.c_x0" was covered in 9 cycles in 1.27 s.
+INFO (IPF047): 0.0.Ht: The cover property "j14_top.dut.checker_inst.p3_wb_enable:precondition1" was covered in 9 cycles in 1.31 s.
+INFO (IPF047): 0.0.Ht: The cover property "j14_top.dut.checker_inst.p5_no_spurious_legal_dotp_write:precondition1" was covered in 9 cycles in 1.31 s.
+INFO (IPF047): 0.0.Ht: The cover property "j14_top.dut.checker_inst.c_wb" was covered in 9 cycles in 1.31 s.
+INFO (IPF047): 0.0.Ht: The cover property "j14_top.dut.checker_inst.c_nonzero_result" was covered in 9 cycles in 1.31 s.
+INFO (IPF047): 0.0.Ht: The cover property "j14_top.dut.checker_inst.p3_wb_transport:precondition1" was covered in 9 cycles in 1.31 s.
+INFO (IPF047): 0.0.Ht: The cover property "j14_top.dut.checker_inst.diag_debug_retire:precondition1" was covered in 9 cycles in 1.31 s.
+INFO (IPF047): 0.0.Bm: The cover property "j14_top.dut.checker_inst.c_three_inflight" was covered in 10 cycles in 2.55 s.
+INFO (IPF057): 0.0.Oh: The property "j14_top.dut.checker_inst.p5_bounded_completion" was proven in 8.25 s.
+INFO (IPF057): 0.0.AM: The property "j14_top.dut.checker_inst.p3_squash_control" was proven in 0.95 s.
+INFO (IPF057): 0.0.AM: The property "j14_top.dut.checker_inst.p3_ex_identity" was proven in 4.50 s.
+INFO (IPF057): 0.0.Mpcustom4: The property "j14_top.dut.checker_inst.p3_ex_control" was proven in 18.74 s.
+INFO (IPF057): 0.0.Mpcustom4: The property "j14_top.dut.checker_inst.p3_wb_x0" was proven in 18.86 s.
+INFO (IPF057): 0.0.Hp: The property "j14_top.dut.checker_inst.p3_mem_identity" was proven in 20.71 s.
+INFO (IPF057): 0.0.Hp: The property "j14_top.dut.checker_inst.p3_mem_transport" was proven in 20.71 s.
+INFO (IPF057): 0.0.Hp: The property "j14_top.dut.checker_inst.p3_wb_identity" was proven in 20.71 s.
+INFO (IPF057): 0.0.Hp: The property "j14_top.dut.checker_inst.p3_wb_enable" was proven in 20.71 s.
+INFO (IPF057): 0.0.Mpcustom4: The property "j14_top.dut.checker_inst.p3_wb_transport" was proven in 22.86 s.
+INFO (IPF057): 0.0.N: The property "j14_top.dut.checker_inst.p5_no_spurious_legal_dotp_write" was proven in 2.60 s.
+INFO (IPF057): 0.0.AM: The property "j14_top.dut.checker_inst.diag_debug_retire" was proven in 1.61 s.
+INFO (IPF144): 0: Initiating shutdown of proof [28.68 s]
+INFO (IPF051): 0.0.AM: The cover property "j14_top.dut.checker_inst.c_debug_mismatch" was proven unreachable in 0.89 s.
+INFO (IPF059): 0: Completed proof on task: "<embedded>"
+
+==============================================================
+SUMMARY
+==============================================================
+           Properties Considered              : 48
+                 assertions                   : 18
+                  - proven                    : 18 (100%)
+                  - bounded_proven (user)     : 0 (0%)
+                  - bounded_proven (auto)     : 0 (0%)
+                  - marked_proven             : 0 (0%)
+                  - cex                       : 0 (0%)
+                  - ar_cex                    : 0 (0%)
+                  - undetermined              : 0 (0%)
+                  - unknown                   : 0 (0%)
+                  - error                     : 0 (0%)
+                 covers                       : 30
+                  - unreachable               : 1 (3.33333%)
+                  - bounded_unreachable (user): 0 (0%)
+                  - covered                   : 29 (96.6667%)
+                  - ar_covered                : 0 (0%)
+                  - undetermined              : 0 (0%)
+                  - unknown                   : 0 (0%)
+                  - error                     : 0 (0%)
+determined
+[<embedded>] % 
+[<embedded>] % report -summary
+
+==============================================================
+    Jasper Verification Results
+==============================================================
+    2024.06p002 64 bits for Linux64 3.10.0-1160.21.1.el7.x86_64
+    Host Name: micro27.ee.columbia.edu
+    User Name: yz5479
+    Printed on: Friday, Dec11, 2026 02:27:07 AM EST
+    Working Directory: /homes/user/stud/fall26/yz5479/dotp_final_jasper/J14
+
+
+==============================================================
+SUMMARY
+==============================================================
+    Total Tasks           : 1
+    Total Properties      : 48
+          assumptions     : 0                   
+           - approved     : 0                   
+           - temporary    : 0                   
+          assertions      : 18                  
+           - proven       : 18                  ( 100.0% )
+           - marked_proven: 0                   ( 0.0% )
+           - cex          : 0                   ( 0.0% )
+           - ar_cex       : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+          covers          : 30                  
+           - unreachable  : 1                   ( 3.3% )
+           - covered      : 29                  ( 96.7% )
+           - ar_covered   : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )

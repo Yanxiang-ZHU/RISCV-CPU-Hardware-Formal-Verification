@@ -1,0 +1,4 @@
+group,mode,depth,defines,verdict,failing_property,covers_reached,covers_unreached,seconds,vcd,log
+P3_free,bmc,12,G_P3,PASS,,0,0,28.5,,logs_ghost\P3_free.log
+P3_dotp,bmc,12,G_P3 CONCRETE_DOTP,PASS,,0,0,28.5,,logs_ghost\P3_dotp.log
+P3_deep,bmc,16,G_P3,PASS,,0,0,39.8,,logs_ghost\P3_deep.log

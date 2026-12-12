@@ -1,0 +1,7 @@
+== staging into /d/temp/cdp_run_dotp ==
+== verilating ==
+
+==================== SUMMARY ====================
+PASS (44): add addi and andi auipc beq bge bgeu blt bltu bne dotp dotp_d1 dotp_d2 dotp_d3 dotp_loop jal jalr lb lbu lh lhu lui lw or ori sb sh simple sll slli slt slti sltiu sltu sra srai srl srli start sub sw xor xori
+FAIL (0):
+

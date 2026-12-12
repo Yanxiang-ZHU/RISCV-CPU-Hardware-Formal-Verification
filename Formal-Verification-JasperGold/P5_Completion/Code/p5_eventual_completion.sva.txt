@@ -1,0 +1,7 @@
+// Exact property body used in J19; evaluated in j18_top scope.
+    @(posedge clk) disable iff (rst)
+    dut.checker_inst.accept_dotp
+    |-> s_eventually (
+        dut.checker_inst.g_wb_valid &&
+        dut.MEM_WB_REG_WRITE
+    )

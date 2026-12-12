@@ -1,0 +1,3 @@
+experiment,scope,mode,depth,defines,verdict,failing_property,cex_step,covers_reached,covers_unreached,witness,seconds,sources,vcd,log,note
+P5_prove,core,bmc,14,-DS2_FIX,PASS,,,0,,,29.7,myCPU_p4.v=d2bd38feff3af4d1;p5_top.sv=3548bb85259aaab5,,logs/P5_prove.log,
+P5_cover,core,cover,14,-DS2_FIX,FAIL,,,6,55,,87.0,myCPU_p4.v=d2bd38feff3af4d1;p5_top.sv=3548bb85259aaab5,runs/P5_cover/run_cover/engine_0/trace0.vcd,logs/P5_cover.log,

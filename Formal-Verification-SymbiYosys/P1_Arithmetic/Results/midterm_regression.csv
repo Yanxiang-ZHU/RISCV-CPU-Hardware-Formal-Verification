@@ -1,0 +1,3 @@
+group,experiment,mode,depth,defines,verdict,failing_property,cex_step,covers_reached,covers_unreached,witness,seconds,sources,vcd,log
+P1,P1_prove,prove,1,-,PASS,,,0,,,0.9,alu.v=f2605653a7f6e971;golden_dotp.v=a359b45609fde765;p1_miter.v=5cf8e31f3dc52853,,runs/P1_prove/console.txt
+P1,P1_cover,cover,1,-,PASS,,,2,,,0.6,alu.v=f2605653a7f6e971;golden_dotp.v=a359b45609fde765;p1_miter.v=5cf8e31f3dc52853,run_cover/engine_0/trace0.vcd,runs/P1_prove/console.txt

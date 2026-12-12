@@ -1,0 +1,6 @@
+experiment,property,scope,assertions,proven,cex,undetermined,covers_total,covers_reached,reported_wall_seconds,evidence_notes
+J10,P4,stall with added recovery cover,4,4,0,0,9,8,,screenshot; diagnostics excluded; later full model run separate
+J12,P4,forwarding baseline,10,8,2,0,26,22,,screenshot; two vacuous passes
+J12_FIX,P4,forwarding repair,10,10,0,0,26,22,,screenshot; two vacuous passes
+J18,P3/P4/P5,final CPU integration,38,38,0,0,71,66,50.25,raw log; two vacuous passes
+J10_FINAL,P4,stall regression,4,4,0,0,8,7,,screenshot

@@ -1,0 +1,6 @@
+experiment,title,mode,depth,defines,verdict,failing_property,cex_depth,covers_reached,covers_unreached,witness,seconds,src_hashes,vcd,log
+P3a_P4_orig,"P3a x0 + P4 operand matrix, RTL as-is (expect S2 failure)",bmc,10,-,FAIL,p3_p4_top.sv:144.87-145.86,5,0,,,22.6,myCPU_p4.v=d2bd38feff3af4d1;p3_p4_top.sv=a8368f5cdef3f0fd,runs/P3a_P4_orig/run_prove/engine_0/trace.vcd,logs/P3a_P4_orig.log
+P3a_P4_s2fix,"P3a x0 + P4 operand matrix, with S2_FIX",bmc,10,-DS2_FIX,PASS,,,0,,,21.0,myCPU_p4.v=d2bd38feff3af4d1;p3_p4_top.sv=a8368f5cdef3f0fd,,logs/P3a_P4_s2fix.log
+P3a_P4_cover,"P3a/P4 covers, with S2_FIX",cover,10,-DS2_FIX,PASS,,,11,,,62.4,myCPU_p4.v=d2bd38feff3af4d1;p3_p4_top.sv=a8368f5cdef3f0fd,runs/P3a_P4_cover/run_cover/engine_0/trace0.vcd,logs/P3a_P4_cover.log
+P4_acc_buggy,P4 accumulator forwarding removed (O2 witness),bmc,9,-DDOTP_NO_ACC_FWD -DCONCRETE_PROGRAM,FAIL,p4_top.sv:113.76-117.88,6,0,,,49.3,myCPU_p4.v=d2bd38feff3af4d1;p4_top.sv=de20fa6088706904,runs/P4_acc_buggy/run_prove/engine_0/trace.vcd,logs/P4_acc_buggy.log
+P4_acc_fixed,"P4 accumulator forwarding present, same program",bmc,9,-DCONCRETE_PROGRAM,PASS,,,0,,,15.0,myCPU_p4.v=d2bd38feff3af4d1;p4_top.sv=de20fa6088706904,,logs/P4_acc_fixed.log

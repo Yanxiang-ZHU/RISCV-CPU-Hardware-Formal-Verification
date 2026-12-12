@@ -1,0 +1,7 @@
+experiment,property,scope,assertions,proven,cex,undetermined,covers_total,covers_reached,reported_wall_seconds,evidence_notes
+J04,P2,original decoder,3,1,2,0,4,4,,midterm PDF
+J06,P2,partial repair,3,2,1,0,4,4,,midterm PDF
+J07,P2,full candidate,3,3,0,0,4,4,,midterm PDF
+J09,P2,legacy isolation,2,2,0,0,4,4,,midterm PDF
+J17,P2,decoder partial baseline,7,4,3,0,13,13,,screenshot
+J17_FIX,P2,decoder repair,7,7,0,0,13,13,,screenshot

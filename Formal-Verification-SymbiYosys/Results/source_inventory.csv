@@ -1,0 +1,129 @@
+path,original_archive_member,sha256
+SymbiYosys/RTL/alu.v,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/src/alu.v,9464bd46a29ff3f865ac4e85a4a8f9e1c9d16ceba883a27aaadb5925c97ec34e
+SymbiYosys/RTL/branch_predictor.v,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/src/branch_predictor.v,963c32dc9164f2dd1b36a01a142be441d267520cb0e2cbe37e310b02d58e9e74
+SymbiYosys/RTL/control_unit.v,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/src/control_unit.v,02a53502aaef60cfc4a3ea5ac049747172e713eb8bb6349df8535c50cde1bd4f
+SymbiYosys/RTL/Baseline/control_unit.v,03_复现审计.zip :: 03_复现审计/src/control_unit.v,701ada15cc1a4f9afabf2f184b912d47a21ae067fb0acfa822464d2943126b98
+SymbiYosys/RTL/forwarding_unit.v,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/src/forwarding_unit.v,34058008271b654be631debeb3fa33c7b33ed6655e24f3c1f3af05d17be61857
+SymbiYosys/RTL/Baseline/forwarding_unit.v,03_复现审计.zip :: 03_复现审计/src/forwarding_unit.v,dd370617c67c540644bb1f1946d12e2b7855ab54f498c58b24ed9c559e63d305
+SymbiYosys/RTL/hazard_detection_unit.v,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/src/hazard_detection_unit.v,cf1c456984a59e82c3946626c44531caeee96fe93dd377f532dfd71468ab793a
+SymbiYosys/RTL/immediate_gen.v,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/src/immediate_gen.v,2191ca56a61373ce577d905b1c9b94821c5f8ffccccfe8060774c82cca4baf45
+SymbiYosys/RTL/myCPU.v,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/src/myCPU.v,813983c652f6628d5912e7964bde4667b8da250697b320b958a07ea4aa87bc7a
+SymbiYosys/RTL/Baseline/myCPU.v,03_复现审计.zip :: 03_复现审计/src/myCPU.v,9f4f6e55298cb91524be79eb713f9ec78d1dfe9a9fae7bfef0ab1dd9e1ff43a5
+SymbiYosys/RTL/myCPU_p4.v,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/src/myCPU_p4.v,a287cecb5a970cc341a14b5fde2ea2fcaa8c1b531b5fc3ab6212e8066f4b8783
+SymbiYosys/RTL/Baseline/myCPU_p4.v,03_复现审计.zip :: 03_复现审计/src/myCPU_p4.v,d2bd38feff3af4d1bb0b44c2374a0d412c933f5fcc1571c6b7614a8c41831239
+SymbiYosys/RTL/register_file.v,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/src/register_file.v,18eccecf500d331c585209a61f06b470cc4e0a8ac6710e30fa38af45d47e2368
+SymbiYosys/P1_Arithmetic/Code/golden_dotp.v,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/src/golden_dotp.v,a359b45609fde76562e0e2f1686138d4741313c729d7fc51093c4fc50e6d706e
+SymbiYosys/P1_Arithmetic/Code/p1_miter.v,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/src/p1_miter.v,5cf8e31f3dc528536a37b2723667327e2bf4e05c7462b5cd29b290b914c66f9c
+SymbiYosys/P2_Decoding/Code/control_unit_base.v,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/src/control_unit_base.v,e8e212474d13fc7ddf15bf647ee0233238234d282f16e455a5690d26c1c76f41
+SymbiYosys/P2_Decoding/Code/control_unit_prefix.v,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/src/control_unit_prefix.v,5393022412ed0d4422b6d2362e220a3ab57e5789f391ded196ee5c37f902ba4e
+SymbiYosys/P2_Decoding/Code/dotp_events.svh,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/src/dotp_events.svh,57705b590936bbbb5ef7619dbb851df5ff2d6b475368403814c1a67e2e619b60
+SymbiYosys/P2_Decoding/Code/p2_audit_miter.sv,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/src/p2_audit_miter.sv,1ddd314d34a6545c2c01258f89245e5677c1f153e4b7d29eb4740b5754391f65
+SymbiYosys/P2_Decoding/Code/p2_audit_miter_prefix.sv,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/src/p2_audit_miter_prefix.sv,6a6f7ed178ba913cf23c4c2eb0d900254ac3717a25f5cc9c29318e742752bc33
+SymbiYosys/P3_Writeback/Code/p3b_top.sv,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/src/p3b_top.sv,c03efa1e5200196aad5ce803b8d83c8c3c22828a2432907f20c3f10236c5d0dc
+SymbiYosys/P3_Writeback/Code/p_ghost_top.sv,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/src/p_ghost_top.sv,4e07d70ca7c67bf28c683fff503cb15234fc92e4be25ba52cfcb49fc401e0e0a
+SymbiYosys/P4_Dependencies/Code/p3_p4_top.sv,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/src/p3_p4_top.sv,a8368f5cdef3f0fdc3436c41f3a683d6ac0e3b23eab266d058d6a6a2380f75e2
+SymbiYosys/P4_Dependencies/Code/p4_top.sv,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/src/p4_top.sv,de20fa608870690487eabc848258594133743ad84fa0161a5b9c5744d58cf084
+SymbiYosys/P4_Dependencies/Code/p_fwd_top.sv,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/src/p_fwd_top.sv,b7f08862a98a6ac00d9ae0bdc65807d0cc79b90424d2ea52e4eaf36a35967270
+SymbiYosys/P4_Dependencies/Code/p_s3s4_top.sv,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/src/p_s3s4_top.sv,c5621d05a87fd58845ddc71dc4927ca4690a3d6eebc08c6bc4c558e4b45db22f
+SymbiYosys/P4_Dependencies/Code/p_s3_store.sv,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/src/p_s3_store.sv,0e9ea94ed4d4fcc3f7920fc89ef0847ee6f56f70b0d685e6fc7616155bc5378a
+SymbiYosys/P5_Completion/Code/p5_top.sv,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/src/p5_top.sv,3548bb85259aaab5bd52b59a2e8472b6c3b9c95276966a1dbe742e7a35948547
+SymbiYosys/P4_Dependencies/Code/p_s3_final.sv,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/final/runs_s3/S3_bub_free/p_s3_final.sv,d5d4512a764dbd5b934f6873b63165999d3baab29247b31141f0d5ce12cc5813
+SymbiYosys/P3_Writeback/Code/S4_alignment/p_s3_final.sv,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/final/runs_s3/S4_wb_free/p_s3_final.sv,b276e49b60ccae4646b43fb2ac2765f61d8ae314922fe296aff58edb3b7f6444
+SymbiYosys/P1_Arithmetic/Results/Midterm/MUT_A1_zero_ext.log,03_复现审计.zip :: 03_复现审计/logs/MUT_A1_zero_ext.log,833c5a321bde7fb64da4e26e06b88066be1b525cd23668b7979ae62ebbbb1205
+SymbiYosys/P1_Arithmetic/Results/Midterm/MUT_A2_acc_dropped.log,03_复现审计.zip :: 03_复现审计/logs/MUT_A2_acc_dropped.log,2dd7fad6ff5a745f26ca71be5ffc495cee872921d2408e5df7df9dcdd7187a85
+SymbiYosys/P1_Arithmetic/Results/Midterm/MUT_A3_lane_shift.log,03_复现审计.zip :: 03_复现审计/logs/MUT_A3_lane_shift.log,14c081fb118af4bbaee3c9dbb63b998a8bfe2db3a11371b10d7638b42ff5476d
+SymbiYosys/P1_Arithmetic/Results/Midterm/MUT_A4_trunc24.log,03_复现审计.zip :: 03_复现审计/logs/MUT_A4_trunc24.log,3d0087827c57c7fc8cdccedb9a0659b9401c88cd582abae88c08784c1f4e58de
+SymbiYosys/P1_Arithmetic/Results/Midterm/MUT_A5_trunc16.log,03_复现审计.zip :: 03_复现审计/logs/MUT_A5_trunc16.log,2b62caf9cebb3654f755c288a2c2ba13984a74a72918778a7147a85b5c624b6b
+SymbiYosys/P1_Arithmetic/Results/Midterm/MUT_A6_swap_xy.log,03_复现审计.zip :: 03_复现审计/logs/MUT_A6_swap_xy.log,520e96ecfa13d37895d35abc55d72e41712e35ac2488970de53892f6608422fb
+SymbiYosys/P1_Arithmetic/Results/Midterm/MUT_A7_unsigned_mul.log,03_复现审计.zip :: 03_复现审计/logs/MUT_A7_unsigned_mul.log,1552e008bccdcc1b6c5b728955dcf24135d27052467b38fc3de325565cdba5f0
+SymbiYosys/P2_Decoding/Results/Midterm/MUT_C1_alu_src.log,03_复现审计.zip :: 03_复现审计/logs/MUT_C1_alu_src.log,7709f4dd3d6300d312ac082edf88b3ef86410614edbbdc0411f0720cdce80457
+SymbiYosys/P2_Decoding/Results/Midterm/MUT_C2_no_writeback.log,03_复现审计.zip :: 03_复现审计/logs/MUT_C2_no_writeback.log,2c99b942101588d00f6272e35da6cf706b6365884908f3332a195d93522b121c
+SymbiYosys/P2_Decoding/Results/Midterm/MUT_C3_illegal_wb.log,03_复现审计.zip :: 03_复现审计/logs/MUT_C3_illegal_wb.log,940b3f0ccc6878b18e800bbdcbf5bb8784f18398750e09525db1a960e532987f
+SymbiYosys/P2_Decoding/Results/Midterm/MUT_C4_rs_swap.log,03_复现审计.zip :: 03_复现审计/logs/MUT_C4_rs_swap.log,9862c5a43bf8bf37aea5e1756f49aeb8df155fff38adfc09579cdf76ff29183d
+SymbiYosys/P2_Decoding/Results/Midterm/MUT_C5_spurious_load.log,03_复现审计.zip :: 03_复现审计/logs/MUT_C5_spurious_load.log,ff6716914d81ddf1532436ee2d3b2ed0fb2f76b54d192eccfef9b270229f6508
+SymbiYosys/P1_Arithmetic/Results/Midterm/P1_cover.log,03_复现审计.zip :: 03_复现审计/logs/P1_cover.log,aa87c7ec02c35b53c19e5f575884bd7739aad6b91380649d9d3f3715b762e828
+SymbiYosys/P1_Arithmetic/Results/Midterm/P1_prove.log,03_复现审计.zip :: 03_复现审计/logs/P1_prove.log,e313e57e14b8a2f05931e4babd9cf1c227cb51532377137554e186b0e155753c
+SymbiYosys/P2_Decoding/Results/Midterm/P2_cover.log,03_复现审计.zip :: 03_复现审计/logs/P2_cover.log,9bf044b2fa607e76c4f1a2c446b1455c2c25ad97dcc4eb29ca084ef3ada9281c
+SymbiYosys/P2_Decoding/Results/Midterm/P2_current.log,03_复现审计.zip :: 03_复现审计/logs/P2_current.log,322ac378e5dbe4e877eadc078530ccfc2e96bda0b6502be6af2a34f793debe91
+SymbiYosys/P2_Decoding/Results/Midterm/P2_prefix.log,03_复现审计.zip :: 03_复现审计/logs/P2_prefix.log,cbfba54a46f9cbac253b751f99e3dcf2a4c9e059e1cfecb855690b456d029468
+SymbiYosys/P4_Dependencies/Results/Midterm/P3a_P4_cover.log,03_复现审计.zip :: 03_复现审计/logs/P3a_P4_cover.log,de9ca93c8261f0b79913af7764f020d66927bfd3c41459a0c7b7d49fbf50ccc3
+SymbiYosys/P4_Dependencies/Results/Midterm/P3a_P4_orig.log,03_复现审计.zip :: 03_复现审计/logs/P3a_P4_orig.log,487078f596f2a7c3da617600284d5547d3268b60d505f233bbdc9459800ab3a4
+SymbiYosys/P4_Dependencies/Results/Midterm/P3a_P4_s2fix.log,03_复现审计.zip :: 03_复现审计/logs/P3a_P4_s2fix.log,401f6d67a06ebdc7e57fd9a5a2a1b27dfc9c6746fb3f9c7df29c244fc743aafe
+SymbiYosys/P3_Writeback/Results/Midterm/P3b_cover.log,03_复现审计.zip :: 03_复现审计/logs/P3b_cover.log,523be1c9ec216cccdeba7059f860bc67042bb65c1f54db918cb966bb18ed9e1d
+SymbiYosys/P3_Writeback/Results/Midterm/P3b_flush.log,03_复现审计.zip :: 03_复现审计/logs/P3b_flush.log,0e53b0fa071e0901751966d4fbd3e150fe5a5cb1208e140d19c04bd44e39c3d3
+SymbiYosys/P4_Dependencies/Results/Midterm/P4_acc_buggy.log,03_复现审计.zip :: 03_复现审计/logs/P4_acc_buggy.log,e7b178fe78b3be2458f40dd382e33d23a57c18e9061b293fca39b29cc118a4a1
+SymbiYosys/P4_Dependencies/Results/Midterm/P4_acc_fixed.log,03_复现审计.zip :: 03_复现审计/logs/P4_acc_fixed.log,2b22060135a90b6a23ff2a6928f091b453f9e99fe1929fa7f6c03f4040c9a95f
+SymbiYosys/P5_Completion/Results/Midterm/P5_cover.log,03_复现审计.zip :: 03_复现审计/logs/P5_cover.log,81757b92b4787971107d9f8ecc8396ceba324acd0d35e3ab01ee719dcc2d5af5
+SymbiYosys/P5_Completion/Results/Midterm/P5_prove.log,03_复现审计.zip :: 03_复现审计/logs/P5_prove.log,0988dc5209bfc07c5a5a0644112914aed3093947ffc170d842a2da3d75e56b7d
+SymbiYosys/P1_Arithmetic/Results/Midterm/results.csv,"03_复现审计.zip :: 03_复现审计/results.csv (selected rows, original columns)",83f71a4e1edc2616e0ce72f1d2a13729a85be6ef0ccc3a33d334321b52199a29
+SymbiYosys/P1_Arithmetic/Results/Midterm/rerun_results.csv,"03_复现审计.zip :: 03_复现审计/results_partial_rerun2.csv (selected rows, original columns)",dd7fe707d8e298b511098bb2c2b8762f301b0843e817d28fe1a1ea2c3521cd28
+SymbiYosys/P1_Arithmetic/Results/mutation_results.csv,"03_复现审计.zip :: 03_复现审计/results_mutants.csv (selected rows, original columns)",1505777f10e3bf4dcb7240af8cc8c04465f13dab0a2f2bbd441050922643f11e
+SymbiYosys/P2_Decoding/Results/Midterm/results.csv,"03_复现审计.zip :: 03_复现审计/results.csv (selected rows, original columns)",07fa7dfc54c70a5a2e588739340e027e8870a258fe8567a641468bbfcc33a0b3
+SymbiYosys/P2_Decoding/Results/Midterm/rerun_results.csv,"03_复现审计.zip :: 03_复现审计/results_partial_rerun2.csv (selected rows, original columns)",523ff52893395a2d0269c42bca1f6fd26e242d23bac4756917114e64f3b3aaed
+SymbiYosys/P2_Decoding/Results/mutation_results.csv,"03_复现审计.zip :: 03_复现审计/results_mutants.csv (selected rows, original columns)",b1b786352d8d7a15219091c5560d1d4d48d7f4ad94319684898a1370bf684faf
+SymbiYosys/P3_Writeback/Results/Midterm/results.csv,"03_复现审计.zip :: 03_复现审计/results.csv (selected rows, original columns)",415de82473b62846c69dc131cb40c39d87b48f41beabc30bb2f8ef28973d11f9
+SymbiYosys/P3_Writeback/Results/Midterm/rerun_results.csv,"03_复现审计.zip :: 03_复现审计/results_partial_rerun2.csv (selected rows, original columns)",5c84d4144b3941bbe6e0405f638fa3192a0d9da718d50fd756eef4a6289931a2
+SymbiYosys/P4_Dependencies/Results/Midterm/results.csv,"03_复现审计.zip :: 03_复现审计/results.csv (selected rows, original columns)",c912c644faed84e8454399edd3b8dd0c5bfb4895b10b3740e7bcd3413499d520
+SymbiYosys/P4_Dependencies/Results/Midterm/rerun_results.csv,"03_复现审计.zip :: 03_复现审计/results_partial_rerun2.csv (selected rows, original columns)",f4a8757caaf8d69296774b34aafe49215ea472bffff892bdbd4b737234553e00
+SymbiYosys/P5_Completion/Results/Midterm/results.csv,"03_复现审计.zip :: 03_复现审计/results.csv (selected rows, original columns)",a260017c26c6d79db158af3e635f48c1fed16c6801f239fad8397c6722ab0678
+SymbiYosys/P5_Completion/Results/Midterm/rerun_results.csv,"03_复现审计.zip :: 03_复现审计/results_partial_rerun2.csv (selected rows, original columns)",8746b37e1c2c686a4c32d40abddcecfc4f32404579885223f67644e2ed414fe4
+SymbiYosys/P1_Arithmetic/Results/fixed_regression.csv,"RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/results_final/fixed_p1p2.csv (selected rows, original columns)",30c9581f986c5dc5ec8132e16a0b7242f8643f84f4171d7391fd6fdc3e591bf9
+SymbiYosys/P1_Arithmetic/Results/fixed_prove.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/runs_final/fixed/P1_prove/run_prove/logfile.txt,7e9e829c75a332452e3ea933f3245c6e11c3421e2505bd46db5577804df6ebee
+SymbiYosys/P1_Arithmetic/Results/fixed_cover.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/runs_final/fixed/P1_prove/run_cover/logfile.txt,36895164a97c9a0ab3806e14277b40ca1c8dcc7fee4c22f3c85ca5c3bfebbb90
+SymbiYosys/P1_Arithmetic/Results/midterm_regression.csv,"RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/results_final/midterm_p1p2.csv (selected rows, original columns)",d220d289d682e1c75ac007c74e43e9763c530a08749aeea195ef71b0aff4af3e
+SymbiYosys/P1_Arithmetic/Results/midterm_prove.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/runs_final/midterm/P1_prove/run_prove/logfile.txt,d2544fa814623cd7c8f35666b6c80d17cc7e5637fc947c6211ce4b15b3d7f860
+SymbiYosys/P1_Arithmetic/Results/midterm_cover.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/runs_final/midterm/P1_prove/run_cover/logfile.txt,da3903d166451f4573ec1ac418962112222a147bcba5814da1b46acba9881d59
+SymbiYosys/P2_Decoding/Results/fixed_regression.csv,"RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/results_final/fixed_p1p2.csv (selected rows, original columns)",9f2dd70859bd8d524eeb19043cac8fa09f613e8ce8ce0378f30ba6d4cc59a086
+SymbiYosys/P2_Decoding/Results/fixed_prove.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/runs_final/fixed/P2_current/run_prove/logfile.txt,37e6193f09f8a88039ff74a664f6c5960566c5e2ba6be022ce237dd03ce7dcde
+SymbiYosys/P2_Decoding/Results/fixed_cover.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/runs_final/fixed/P2_current/run_cover/logfile.txt,97cf95d0fde41edb717cbfc3e139327831b852e562a0c64064024fdef6fdac89
+SymbiYosys/P2_Decoding/Results/midterm_regression.csv,"RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/results_final/midterm_p1p2.csv (selected rows, original columns)",0d219e383f1eca10e6958494e2a30dc3c7193b543a36196b48b077a51e041eb0
+SymbiYosys/P2_Decoding/Results/midterm_prove.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/runs_final/midterm/P2_current/run_prove/logfile.txt,1a628684f9300135570653a51d8304f545516be8083e869e1fdb3905b8be84db
+SymbiYosys/P2_Decoding/Results/midterm_cover.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/runs_final/midterm/P2_current/run_cover/logfile.txt,5d537907f337421f654658d7944139c7103df4c77f3d39805deab708f91475c6
+SymbiYosys/P2_Decoding/Results/per_claim_audit.csv,03_复现审计.zip :: 03_复现审计/p2_claims.csv,6bb96959015c5c7aa58020a494253f2ecaad11e5bbe46a233cdbd6808ccebd33
+SymbiYosys/P2_Decoding/Results/S1_funct3.diff,03_复现审计.zip :: 03_复现审计/S1_funct3.diff,ad4969c95bc09e2b11712506af2ccba70478b6ef66ad6eef6ca4879023758c8a
+SymbiYosys/P2_Decoding/Results/S1_funct7_candidate.diff,03_复现审计.zip :: 03_复现审计/S1_funct7_candidate.diff,c72de3aa28ca1ee916235c880fdff2b34a566fd17f039144a951e66616ab1d51
+SymbiYosys/P4_Dependencies/Results/S2_bypass.diff,03_复现审计.zip :: 03_复现审计/S2_bypass.diff,94a49080fc292346dccbf64164a89a61957fd548e0c8d7affe0a93e01d7c2662
+SymbiYosys/P2_Decoding/Results/Waveforms/P2_current.vcd,03_复现审计.zip :: 03_复现审计/vcd-critcalcounterexample/P2_current.vcd,bc17edb9defcb676b80bdf1c6374980edc20f11fc38e056ac03bce709c517794
+SymbiYosys/P4_Dependencies/Results/Waveforms/P3a_P4_orig.vcd,03_复现审计.zip :: 03_复现审计/vcd-critcalcounterexample/P3a_P4_orig.vcd,39a286f0915bc83034cbabe900c3db94ea6ef00a51baa85a7dfe18e856a41672
+SymbiYosys/P4_Dependencies/Results/Waveforms/P4_acc_buggy.vcd,03_复现审计.zip :: 03_复现审计/vcd-critcalcounterexample/P4_acc_buggy.vcd,5ba73b9cee7719bb74a2886b44e1b70c5fcbec7f811b60739b3651f9b276f4e9
+SymbiYosys/P5_Completion/Results/Waveforms/P5_cover.vcd,03_复现审计.zip :: 03_复现审计/vcd-critcalcounterexample/P5_cover.vcd,c66adf176a93d4d68c264304bb4e619f0bad42acf360bb8085707a72cfaa5202
+SymbiYosys/P2_Decoding/Results/Waveforms/P2_midterm_regression_cex.vcd,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/runs_final/midterm/P2_current/run_prove/engine_0/trace.vcd,e95e51774617d8090ac8953d48b73f6f9b14013ff56200befa0ffd82a8ac1205
+SymbiYosys/P4_Dependencies/Results/Waveforms/S3_bubble_bmc.vcd,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/final/runs_bmc/S3_bubble/run/engine_0/trace.vcd,888126bf98c9d07e9e9f6b0ab8faa6b79f2e83c47104f03acdfbe63fe6a031f2
+SymbiYosys/P3_Writeback/Results/ghost_results.csv,"RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/final/results_ghost.csv (selected rows, original columns)",6a723ca812b4cc0ebe2fe2d104e307db6e573ae6207bf4bf60223b578790ab8a
+SymbiYosys/P3_Writeback/Results/P3_deep.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/final/logs_ghost/P3_deep.log,c98c0311651a7347ea86441406a260d5340fc889330b5a11591f6ed2c07ab537
+SymbiYosys/P3_Writeback/Results/P3_dotp.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/final/logs_ghost/P3_dotp.log,a83e3d5e109ef2258ac3d049f41373d2122ca5fa4cb44727c1ced1ab718202b2
+SymbiYosys/P3_Writeback/Results/P3_free.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/final/logs_ghost/P3_free.log,e63029851980dd74a426048ad14aa264a19ed7e529d090f97114cd7fa465f6be
+SymbiYosys/P5_Completion/Results/ghost_results.csv,"RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/final/results_ghost.csv (selected rows, original columns)",e2b79d5a270d70481cdd171d3ebb28bbb3efe2c7f9ba617ee510544f8c81e6f9
+SymbiYosys/P5_Completion/Results/P5_deep.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/final/logs_ghost/P5_deep.log,aa128f2b969e3a2fc44df1d30d00cc9a8939401298e392052f055d050a68b07b
+SymbiYosys/P5_Completion/Results/P5_dotp.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/final/logs_ghost/P5_dotp.log,92bc4b2199129c70860c13b5c37d8fc60a9aa92983b26900b13153090ed0cdb2
+SymbiYosys/P5_Completion/Results/P5_free.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/final/logs_ghost/P5_free.log,a6cddb0fe8e93c2f995f5ab7d3e4bb5e754e3169b8dc65baac5650c25cba87ef
+SymbiYosys/P4_Dependencies/Results/S3_before_after.csv,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/final/s3_before_after.csv,952dbe6d626f20000a507a386dfec5528aaad740bc75ab7b4a41d129b4eb628f
+SymbiYosys/P4_Dependencies/Results/S3_store_bmc.csv,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/final/results_s3s4_bmc.csv,9529cae6f899aa0f22c46404468a1c74720011dcd4a6ca52720c94c01d1d60e5
+SymbiYosys/P3_Writeback/Results/S4_alignment.csv,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/final/results_s3.csv,8939ec439822af992945993770ec753dea2f89404cd112f1351472a7b42f270c
+SymbiYosys/P3_Writeback/Results/S4_induction_attempt.csv,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/final/results_s3s4.csv,5da2ae12669b6918a3ada502292469c94356a92caaa0027093fe7013c219f183
+SymbiYosys/P4_Dependencies/Results/S3_bub_free.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/final/logs_s3/S3_bub_free.log,939252db02abdf34b2206a7e415e9562d93d0daf615709f70c017dfb5af9fe77
+SymbiYosys/P4_Dependencies/Results/S3_bub_pinned.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/final/logs_s3/S3_bub_pinned.log,f66aa421d4b2f34c891a2eb8e166d6982792052472f925352a39f8a6bc8b50f9
+SymbiYosys/P4_Dependencies/Results/S3_fwd_free.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/final/logs_s3/S3_fwd_free.log,b343925b893c194237669e34c55ef96f226f244e6c2d9c8a0ae4cfd395f8aa4f
+SymbiYosys/P4_Dependencies/Results/S3_fwd_pinned.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/final/logs_s3/S3_fwd_pinned.log,8673048546167342855756e94a70fb80ffbe0f5f457aa358f5eb83d1768ca783
+SymbiYosys/P4_Dependencies/Results/S3_store_free.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/final/logs_s3/S3_store_free.log,5d1e9d5a600be59807b7a171702749f79e1c1a8a514c8f211a8d2169b3288f10
+SymbiYosys/P4_Dependencies/Results/S3_store_pinned.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/final/logs_s3/S3_store_pinned.log,2be1a439435addfe1b04df56126e6026d7381706c41341aba0a9476ac96556c4
+SymbiYosys/P3_Writeback/Results/S4_wb_free.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/final/logs_s3/S4_wb_free.log,025671aef7e3c0e8ba043b344c78bccba053d1f7e6c4b0fe1b3c13577781809a
+SymbiYosys/P3_Writeback/Results/S4_wb_pinned.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/final/logs_s3/S4_wb_pinned.log,2fc6c75ceff298cbebba5150ec41967bc115ee4c7c1b72641acc734e24ec969a
+SymbiYosys/P4_Dependencies/Results/S3_bubble_bmc.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/final/logs_bmc/S3_bubble_bmc.log,3976906bd6ec66c04a5b9d5e4c9d954d1d649d88ae742141127a25bfb826aab2
+SymbiYosys/P4_Dependencies/Results/S3_store_bmc.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/final/logs_bmc/S3_store_bmc.log,578f9bc43ebb173542e8797bfb42477522c537419b5ad1dbb31cd46a0c236bb0
+SymbiYosys/P3_Writeback/Results/S4_wb_align_prove.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/final/logs/S4_wb_align_prove.log,aa3a9406096a79e4a9ec4c3c6d6a092b7ec71542c6be960a769a65bbe0e92a94
+SymbiYosys/Cross_Checks/Equivalence/Code/myCPU_p4_equiv.v,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/equiv/myCPU_p4_equiv.v,8fcc6d5981c371e3363239f52c011fa586fb0bf789999b5f85a4b5107b756bd1
+SymbiYosys/Cross_Checks/Equivalence/Code/p_cpu_equiv.sv,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/final/p_cpu_equiv.sv,cee11268cf84204ee7e073c03c0b241b1eb8207ae4982f0aa0da02f53181737a
+SymbiYosys/Cross_Checks/Equivalence/Results/equiv_rerun.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/equiv/equiv_rerun.log,e8f0ce6a5cea0c2ee451fd9c993c7dac2f5bda737ba09d36c3726c210c7936d8
+SymbiYosys/Cross_Checks/Simulation/Results/sim_regression.csv,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/results_final/sim_regression.csv,117109ccc19062a8cd91687e7a319784d7901e97a650c317d962d6452aafa83a
+SymbiYosys/Cross_Checks/Simulation/Results/sim_regression.md,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/results_final/sim_regression.md,7c80985e491588a7be4f07062f75c1b44e2b60d6b62cc226f5e16d5d6c806a63
+SymbiYosys/Cross_Checks/Simulation/Results/cdp_dotp.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/logs/sim/cdp_dotp.log,5b3ba04bda82ea1a9ae517beb76e1f978151e4f23d0d2dfd3611f2e543a24792
+SymbiYosys/Cross_Checks/Simulation/Results/cdp_dotp_overlay.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/logs/sim/cdp_dotp_overlay.log,fe1dd38f296f0957437057ddac95e75ba7efa9bb653f093558997c5f6dd98ae2
+SymbiYosys/Cross_Checks/Simulation/Results/cdp_pristine.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/logs/sim/cdp_pristine.log,487a9cef964834bf405fd5d3df69b3819dbf6bf9d95d152dd71c1dc5c315f31f
+SymbiYosys/Cross_Checks/Simulation/Results/cdp_rv32i.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/logs/sim/cdp_rv32i.log,d8fb08e2dbb953a081977c12b90e26ecd606164aca1b540df5142d27af7420d8
+SymbiYosys/Cross_Checks/Simulation/Results/cdp_rv32i_overlay.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/logs/sim/cdp_rv32i_overlay.log,2d1898880caca75c28a88a063a60755ae6c3411d7f953b66af5b244a24f5234c
+SymbiYosys/Cross_Checks/Simulation/Results/dhrystone_base_pristine.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/logs/sim/dhrystone_base_pristine.log,2df5ee3c3a2895d7438e7ceaa032ce7498846efad57a34b17e9ec2a84d123cbc
+SymbiYosys/Cross_Checks/Simulation/Results/dhrystone_midterm_original.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/logs/sim/dhrystone_midterm_original.log,1308c3e55a7d22d9809d4705ca742d36f34096a7c60bc68b7b1d7c1e5c852486
+SymbiYosys/Cross_Checks/Simulation/Results/dhrystone_mySoC_dotp.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/logs/sim/dhrystone_mySoC_dotp.log,7a5f65fc35793c93f6f858183364bca6f2c318533a1e1343e9a79fc0bda68407
+SymbiYosys/Cross_Checks/Simulation/Results/soc_tb_midterm_original.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/logs/sim/soc_tb_midterm_original.log,7edac37070a215fcc07653f882cbacd033554f8afe9743d437eb70d40e6094c3
+SymbiYosys/Cross_Checks/Simulation/Results/soc_tb_mySoC_dotp.log,RISCV-CPU-Hardware-Formal-Verification.zip :: RTL_dopt-Symbiyosys/logs/sim/soc_tb_mySoC_dotp.log,118e5d8c97504a0ba21a124503adb92982f5edc117e90bcbe652ceb2a920ddbe

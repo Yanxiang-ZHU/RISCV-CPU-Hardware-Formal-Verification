@@ -1,0 +1,3 @@
+experiment,property,scope,assertions,proven,cex,undetermined,covers_total,covers_reached,reported_wall_seconds,evidence_notes
+J01,P1,midterm arithmetic,1,1,0,0,4,4,302.587,midterm PDF; final run hash/config pending
+J02,P1,signedness mutant,1,0,1,0,4,4,,midterm PDF; artificial mutation

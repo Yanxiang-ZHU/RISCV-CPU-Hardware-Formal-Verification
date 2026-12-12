@@ -1,0 +1,17 @@
+=== ALU ===
+f2605653a7f6e97163a427e8a58566e7362158f2f9fa704fe62c1865147e5317  J18/rtl/alu.v
+f2605653a7f6e97163a427e8a58566e7362158f2f9fa704fe62c1865147e5317  J14/rtl/alu.v
+f2605653a7f6e97163a427e8a58566e7362158f2f9fa704fe62c1865147e5317  repo/RTL_dopt-Jasper/rtl/alu.v
+f2605653a7f6e97163a427e8a58566e7362158f2f9fa704fe62c1865147e5317  repo/RTL_dopt-Symbiyosys/src/alu.v
+=== Register File ===
+0771eaa60e6e8328b73ee61c5fd9be1f3d2049e4fdefa7934a4d4052cfbb6f25  J18/rtl/register_file.v
+0771eaa60e6e8328b73ee61c5fd9be1f3d2049e4fdefa7934a4d4052cfbb6f25  J16/rtl/register_file.v
+=== Decoder ===
+f7fff8ce7bfeb9b377ec8323b7aacbeee370a64c53f4651eb5f84dff671bb748  J18/rtl/control_unit.v
+f7fff8ce7bfeb9b377ec8323b7aacbeee370a64c53f4651eb5f84dff671bb748  J17_FIX/rtl/control_unit.v
+=== CPU ===
+9d9fd187fcbd21d57a695fd4a9ec80bafc6cbd1c50d12fd7dc2992cb367f98b0  J18/rtl/myCPU.v
+9d9fd187fcbd21d57a695fd4a9ec80bafc6cbd1c50d12fd7dc2992cb367f98b0  J12_FIX/rtl/myCPU.v
+9d9fd187fcbd21d57a695fd4a9ec80bafc6cbd1c50d12fd7dc2992cb367f98b0  J10_FINAL/rtl/myCPU.v
+=== Git baseline ===
+78343e450cbf9ddc9fab91277ae94dd77c551907

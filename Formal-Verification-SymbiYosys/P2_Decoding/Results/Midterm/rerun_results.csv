@@ -1,0 +1,4 @@
+experiment,title,mode,depth,defines,verdict,failing_property,cex_depth,covers_reached,covers_unreached,witness,seconds,src_hashes,vcd,log
+P2_prefix,"P2 contract + isolation, PRE-FIX decoder (opcode only)",bmc,1,-,FAIL,p2_a5_bad_funct7,0,0,,instr=0x0200000B,0.7,control_unit_prefix.v=5393022412ed0d44;control_unit_base.v=e8e212474d13fc7d;p2_audit_miter_prefix.sv=6a6f7ed178ba913c,runs/P2_prefix/run_prove/engine_0/trace.vcd,logs/P2_prefix.log
+P2_current,"P2 contract + isolation, CURRENT decoder (opcode + funct3)",bmc,1,-,FAIL,p2_a5_bad_funct7,0,0,,instr=0x0200000B,0.5,control_unit.v=701ada15cc1a4f9a;control_unit_base.v=e8e212474d13fc7d;p2_audit_miter.sv=1ddd314d34a6545c,runs/P2_current/run_prove/engine_0/trace.vcd,logs/P2_current.log
+P2_cover,P2 covers,cover,1,-,PASS,,,6,,,0.5,control_unit.v=701ada15cc1a4f9a;control_unit_base.v=e8e212474d13fc7d;p2_audit_miter.sv=1ddd314d34a6545c,runs/P2_cover/run_cover/engine_0/trace0.vcd,logs/P2_cover.log

@@ -1,0 +1,6 @@
+experiment,property,scope,assertions,proven,cex,undetermined,covers_total,covers_reached,reported_wall_seconds,evidence_notes
+J13,P3/P5,monolithic,13,9,0,4,24,23,120.08,raw log; time limit
+J14,P3/P5,compositional,18,18,0,0,30,29,28.68,raw log
+J15,P3/P5,squash,21,21,0,0,34,33,30.24,raw log; RF storage checker omitted
+J16,P3,RF standalone,66,66,0,0,67,67,3.21,raw log; arbitrary initial state
+J18,P3/P4/P5,final CPU integration,38,38,0,0,71,66,50.25,raw log; two vacuous passes

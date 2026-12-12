@@ -1,7 +1,0 @@
-# running in run_prove/src/
-read_verilog -formal -sv alu.v golden_dotp.v p1_miter.v
-prep -top p1_miter
-hierarchy -smtcheck
-rename -witness
-write_jny -no-connections ../model/design.json
-write_rtlil ../model/design.il

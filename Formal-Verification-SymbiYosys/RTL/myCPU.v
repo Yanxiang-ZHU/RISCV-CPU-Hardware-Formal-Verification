@@ -6,11 +6,11 @@ module myCPU (
         // from the SoC (.spo(Core_cpu.instr)), which Yosys rejects; it is a
         // proper input port here.
         input [31:0] instr,
-        output debug_wb_have_inst, // 当前时钟周期是否有指令写回 (对单周期CPU，可在复位后恒置1)
+        output debug_wb_have_inst, // whether an instruction writes back this cycle (single-cycle CPU: may stay 1 after reset)
         output [31:0] debug_wb_pc,
-        output debug_wb_ena,       // 指令写回时，寄存器堆的写使能 (若wb_have_inst=0，此项可为任意值)
-        output [4:0] debug_wb_reg,      // 指令写回时，写入的寄存器号 (若wb_ena或wb_have_inst=0，此项可为任意值)
-        output [31:0] debug_wb_value,     // 指令写回时，写入寄存器的值 (若wb_ena或wb_have_inst=0，此项可为任意值)
+        output debug_wb_ena,       // register-file write enable on writeback (don't-care when wb_have_inst=0)
+        output [4:0] debug_wb_reg,      // destination register on writeback (don't-care when wb_ena or wb_have_inst=0)
+        output [31:0] debug_wb_value,     // value written on writeback (don't-care when wb_ena or wb_have_inst=0)
         output debug_wb_sw,        // Debug signal for store word operation, can be used for debugging purposes
         output debug_wb_j,
         output reg [31:0] branch_taken_count,
@@ -451,11 +451,11 @@ module myCPU (
             WB_STALL<=MEM_WB_STALL;
         end
     end
-    assign debug_wb_have_inst = (!(WB_FLUSH || WB_STALL) && (!WB_RST)); // 当前时钟周期是否有指令写回
-    assign debug_wb_pc        = MEM_WB_PC;         // 写回阶段的指令地址
-    assign debug_wb_ena       = MEM_WB_REG_WRITE;  // 寄存器文件写使能
-    assign debug_wb_reg       = MEM_WB_RD;         // 写回目标寄存器编号
-    assign debug_wb_value     = MEM_WB_JUMP ? (MEM_WB_PC + 4) :(MEM_WB_MEM_TO_REG ? MEM_WB_MEM_DATA : MEM_WB_ALU_RESULT); // 写回数据
+    assign debug_wb_have_inst = (!(WB_FLUSH || WB_STALL) && (!WB_RST)); // an instruction writes back this cycle
+    assign debug_wb_pc        = MEM_WB_PC;         // instruction address in the writeback stage
+    assign debug_wb_ena       = MEM_WB_REG_WRITE;  // register-file write enable
+    assign debug_wb_reg       = MEM_WB_RD;         // writeback destination register index
+    assign debug_wb_value     = MEM_WB_JUMP ? (MEM_WB_PC + 4) :(MEM_WB_MEM_TO_REG ? MEM_WB_MEM_DATA : MEM_WB_ALU_RESULT); // writeback data
     assign debug_wb_sw = (MEM_WB_INSTR[6:0]==7'b0100011); // Debug signal for store word operation, can be used for debugging purposes
     assign debug_wb_j =0; // Debug signal for jump operation, can be used for debugging purposes
 

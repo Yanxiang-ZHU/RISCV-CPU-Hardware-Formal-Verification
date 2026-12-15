@@ -169,7 +169,7 @@ for i, (num, cap) in enumerate(tiles):
     tf = box(s, x, 5.35, tw, 0.6)
     para(tf, cap, size=9.5, color=GREY, first=True)
 tf = box(s, L, 6.95, 10.0, 0.25)
-para(tf, "Evidence archive: repository README · branch final-sby", size=8, color=RGBColor(0x9C, 0xA3, 0xAF),
+para(tf, "Evidence archive: repository README · branch v2.0-final_result", size=8, color=RGBColor(0x9C, 0xA3, 0xAF),
      first=True)
 tf = box(s, 12.05, 7.17, 0.6, 0.2)
 para(tf, "1", size=7.5, color=RGBColor(0x9C, 0xA3, 0xAF), first=True, align=PP_ALIGN.RIGHT)

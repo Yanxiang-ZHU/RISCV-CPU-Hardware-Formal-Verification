@@ -258,13 +258,13 @@ para(tf, "A combinational miter compares the DOTP ALU against an independent gol
          "and acc are free 32-bit symbols; the assertion is rdut == rgold.", size=11.5, first=True)
 table(s, L, 2.42, 5.6, [1.85, 1.35, 1.7, 0.7],
       [["Run", "Tool", "Result", "Time"],
-       ["P1 miter, depth 1", "SBY / Bitwuzla", "PASS, 2/2 covers", "0.8 s"],
+       ["P1 miter, depth 1 (prove)", "SBY / Bitwuzla", "PASS, 2/2 covers", "1.0 s"],
        ["J01", "JasperGold", "proven, unbounded, 4/4", "302.6 s"],
        ["J02 signedness mutant", "JasperGold", "CEX at bound 1", "—"]],
       size=9.5, hl_rows=(1, 2))
 tf = box(s, L, 3.55, 5.6, 0.7)
-para(tf, "Same property, 380× apart in wall time: the industrial tool pays above all for the unbounded "
-         "proof and its abstraction bookkeeping.", size=9.5, color=MUTED, first=True)
+para(tf, "The same property, roughly 300× apart in wall time: the industrial tool pays above all for the "
+         "unbounded proof and its abstraction bookkeeping.", size=9.5, color=MUTED, first=True)
 callout(s, L, 4.25, 5.6, NAVY, "Why depth 1 is enough",
         [("The block is combinational, so a depth-1 proof ranges over all 2^96 operand triples. It is a "
           "complete proof for the modeled inputs, not a bounded sample.", False, False)], box_h=0.82)

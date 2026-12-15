@@ -246,11 +246,11 @@ ol.c li b { font-weight: 700; }
           32-bit symbols; the assertion is <span class="mono">rdut == rgold</span>.</p>
         <table style="margin-top:14px">
           <tr><th>Run</th><th>Tool</th><th class="n">Result</th><th class="n">Time</th></tr>
-          <tr class="hl"><td>P1 miter, depth 1</td><td>SBY / Bitwuzla</td><td class="n">PASS, 2/2 covers</td><td class="n">0.8 s</td></tr>
+          <tr class="hl"><td>P1 miter, depth 1 (prove)</td><td>SBY / Bitwuzla</td><td class="n">PASS, 2/2 covers</td><td class="n">1.0 s</td></tr>
           <tr class="hl"><td>J01</td><td>JasperGold</td><td class="n">proven, unbounded, 4/4 covers</td><td class="n">302.6 s</td></tr>
           <tr><td>J02 signedness mutant</td><td>JasperGold</td><td class="n">CEX at bound 1</td><td class="n">—</td></tr>
         </table>
-        <p class="small" style="margin-top:8px">Same property, 380× apart in wall time: the industrial tool pays above all
+        <p class="small" style="margin-top:8px">The same property, roughly 300× apart in wall time: the industrial tool pays above all
           for the unbounded proof and its abstraction bookkeeping.</p>
       </div>
       <div class="c52">

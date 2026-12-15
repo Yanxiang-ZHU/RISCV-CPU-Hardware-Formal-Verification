@@ -1,467 +1,227 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>E6863 Final Presentation — DOTP Formal Verification</title>
+<title>E6863 Final — DOTP formal verification</title>
 <style>
 @page { size: 1280px 720px; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: #fff; }
-body { font-family: "Times New Roman", Times, serif; color: #1b1b1b; }
+body { font-family: "Times New Roman", Times, serif; color: #1F2328; }
 
 .slide { width: 1280px; height: 720px; position: relative; overflow: hidden;
-         padding: 50px 64px 38px 64px; display: flex; flex-direction: column;
+         padding: 50px 60px 42px; display: flex; flex-direction: column;
          page-break-after: always; background: #fff; }
 .slide:last-child { page-break-after: auto; }
 
-.kicker { font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase;
-          color: #6b7280; margin-bottom: 6px; }
-h1.title { font-size: 33px; font-weight: 700; line-height: 1.14; letter-spacing: -0.2px; }
-.hrule { border-top: 1.5px solid #1b1b1b; margin: 12px 0 0 0; }
-.hrule.thin { border-top: 0.8px solid #c9cdd2; }
+h1 { font-size: 33px; font-weight: 700; line-height: 1.15; letter-spacing: -0.2px; }
+h1 .p { color: #C23B18; margin-right: 10px; }
+h1 .p.teal { color: #1F7A70; }
+h1 .p.purple { color: #5E4086; }
+h1 .p.amber { color: #C9822A; }
 
-.body { flex: 1; padding-top: 18px; min-height: 0; }
-.cols { display: flex; gap: 34px; height: 100%; }
-.c48 { width: 48%; } .c52 { width: 52%; } .c40 { width: 40%; } .c60 { width: 60%; }
-.c55 { width: 55%; } .c45 { width: 45%; }
+.lead { font-size: 17px; line-height: 1.36; color: #3F464E; margin-top: 10px; max-width: 1140px; }
+.lead b { color: #1F2328; }
 
-p.lead { font-size: 16.5px; line-height: 1.42; margin-bottom: 10px; }
-p.note { font-size: 13px; line-height: 1.38; color: #4b5563; }
-.small { font-size: 12.5px; color: #6b7280; }
-.mono { font-family: "Consolas", "Courier New", monospace; font-size: 13px; }
+.fig { flex: 1; display: flex; align-items: center; justify-content: center;
+       min-height: 0; margin-top: 8px; }
+.fig img { width: 100%; height: auto; display: block; }
 
-ul.b { list-style: none; }
-ul.b li { font-size: 15.5px; line-height: 1.36; margin-bottom: 9px; padding-left: 16px;
-          position: relative; }
-ul.b li:before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px;
-                 background: #2b4f72; }
-ul.b li b { color: #2b4f72; }
+.blurb { font-size: 15.5px; line-height: 1.4; color: #3F464E; margin-top: 4px; }
+.blurb .r { color: #C23B18; font-weight: 700; }
+.blurb .g { color: #2F7348; font-weight: 700; }
+.blurb .t { color: #1F7A70; font-weight: 700; }
+.blurb .a { color: #C9822A; font-weight: 700; }
+.mono { font-family: Consolas, "Courier New", monospace; font-size: 14px; }
 
-table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
-th { text-align: left; font-weight: 700; font-size: 12px; letter-spacing: 0.04em;
-     color: #4b5563; border-bottom: 1.2px solid #1b1b1b; padding: 4px 8px 4px 0; }
-td { padding: 5px 8px 5px 0; border-bottom: 0.7px solid #dfe3e7; vertical-align: top; }
-td.n, th.n { text-align: center; }
-tr.hl td { font-weight: 700; }
-tr.eq td { color: #4b5563; }
+.pnum { position: absolute; right: 60px; bottom: 20px; font-size: 11px; color: #9AA1A8; }
 
-.takeaway { border-top: 1px solid #c9cdd2; margin-top: 10px; padding-top: 9px;
-            font-size: 15px; line-height: 1.32; }
-.takeaway:before { content: ""; display: inline-block; width: 12px; height: 3px;
-                   background: #2b4f72; vertical-align: middle; margin-right: 9px; }
+/* ---- cover ---- */
+.cover-title { font-size: 46px; line-height: 1.12; font-weight: 700; letter-spacing: -0.4px;
+               max-width: 1090px; margin-top: 86px; }
+.squig { width: 132px; height: 8px; border-radius: 4px; background: #F2A541; margin-top: 28px; }
+.cover-sub { font-size: 22px; font-style: italic; color: #3F464E; margin-top: 26px; }
+.cover-meta { font-size: 15px; color: #4A5158; margin-top: 34px; letter-spacing: 0.01em; }
+.cover-stats { display: flex; gap: 46px; margin-top: 30px; font-size: 15px; color: #3F464E; }
+.cover-stats b { font-size: 26px; color: #1F7A70; }
+.cover-stats span:nth-child(2) b { color: #C9822A; }
+.cover-stats span:nth-child(3) b { color: #C23B18; }
+.cover-stats sup { font-size: 15px; }
 
-.pnum { position: absolute; right: 64px; bottom: 22px; font-size: 11px; color: #9ca3af; }
-.plab { position: absolute; left: 64px; bottom: 22px; font-size: 11px; color: #9ca3af;
-        letter-spacing: 0.02em; }
+/* ---- formula ---- */
+.formula { font-size: 19px; line-height: 1.3; color: #1F2328; margin-top: 12px; }
+.formula .enc { font-family: Consolas, "Courier New", monospace; font-size: 15px; color: #1F7A70;
+                margin-left: 18px; }
 
-/* ---- title slide ---- */
-.tkicker { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #6b7280; }
-h1.big { font-size: 45px; line-height: 1.1; font-weight: 700; margin-top: 20px; max-width: 1080px; }
-.sub { font-size: 21px; font-style: italic; color: #374151; margin-top: 20px; max-width: 1000px; line-height: 1.32; }
-.meta-row { display: flex; gap: 40px; font-size: 15px; color: #374151; margin-top: 6px; }
-.meta-row b { color: #111; }
-.tiles { display: flex; gap: 22px; margin-top: 30px; }
-.tile { flex: 1; border-top: 2px solid #2b4f72; padding-top: 9px; }
-.tile .num { font-size: 29px; font-weight: 700; color: #2b4f72; line-height: 1.05; }
-.tile .cap { font-size: 12.5px; color: #4b5563; margin-top: 5px; line-height: 1.3; }
+/* ---- comparison table ---- */
+table.cmp { border-collapse: collapse; width: 100%; font-size: 16px; line-height: 1.3; }
+table.cmp th { text-align: left; font-size: 15px; font-weight: 700; padding: 10px 14px; }
+table.cmp th:first-child { width: 92px; }
+table.cmp thead th:nth-child(2) { background: #FFF0D2; color: #8A5A1E; border-radius: 8px 8px 0 0; }
+table.cmp thead th:nth-child(3) { background: #D9F4EE; color: #1F6E65; border-radius: 8px 8px 0 0; }
+table.cmp thead th span { display: block; font-weight: 400; font-style: italic; font-size: 13px;
+                          color: #5A6169; margin-top: 2px; }
+table.cmp td { padding: 8px 14px; vertical-align: top; border-bottom: 1px solid #EEF0F2; }
+table.cmp td.prop { font-size: 19px; font-weight: 700; color: #1F2328; padding-top: 6px; }
+table.cmp tbody tr:nth-child(odd) td:nth-child(2) { background: #FFFAEE; }
+table.cmp tbody tr:nth-child(odd) td:nth-child(3) { background: #F1FAF8; }
+table.cmp tbody tr:nth-child(even) td:nth-child(2) { background: #FFF6E2; }
+table.cmp tbody tr:nth-child(even) td:nth-child(3) { background: #E6F6F2; }
+table.cmp tbody tr:last-child td { border-bottom: none; }
 
-/* ---- cards ---- */
-.card { border: 0.9px solid #c9cdd2; border-left: 3px solid #2b4f72; padding: 8px 12px;
-        margin-bottom: 10px; }
-.card .id { font-size: 15px; font-weight: 700; color: #2b4f72; float: left; width: 34px; }
-.card .q { font-size: 14px; line-height: 1.3; margin-left: 40px; }
-
-/* ---- formula box ---- */
-.fbox { border-left: 3px solid #2b4f72; padding: 4px 0 4px 14px; margin-bottom: 16px; }
-.fbox .eq { font-size: 19px; }
-.fbox .eq i { font-style: italic; }
-.fbox .enc { font-family: "Consolas", "Courier New", monospace; font-size: 13.5px; margin-top: 10px;
-             line-height: 1.6; }
-
-/* ---- callouts ---- */
-.callout { border: 0.9px solid #c9cdd2; background: #f7f8f9; padding: 11px 14px; margin-top: 12px; }
-.callout .lab { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #6b7280;
-                margin-bottom: 4px; }
-.callout p { font-size: 14.5px; line-height: 1.36; }
-.rust { border-left: 3px solid #a0522d; }
-.rust .lab { color: #a0522d; }
-.sage { border-left: 3px solid #4f6f5a; }
-.sage .lab { color: #4f6f5a; }
-.navy { border-left: 3px solid #2b4f72; }
-.navy .lab { color: #2b4f72; }
-
-figure { margin: 0; }
-figure img { display: block; width: 100%; }
-figcaption { font-size: 12px; color: #6b7280; margin-top: 6px; line-height: 1.3; }
-
-.stage-box { border: 1px solid #2b4f72; padding: 9px 12px; }
-.stage-box.bad { border-color: #a0522d; }
-.stage-box .lbl { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #6b7280; }
-.stage-box .mono { margin-top: 4px; line-height: 1.5; }
-.arrowdown { text-align: center; font-size: 17px; color: #4b5563; line-height: 1; margin: 5px 0; }
-
-.twocol { display: flex; gap: 26px; }
-.half { flex: 1; }
-h3.sub { font-size: 15px; margin-bottom: 6px; color: #2b4f72; }
-h3.sub.rustc { color: #a0522d; }
-h3.sub.sagec { color: #4f6f5a; }
-ol.c { list-style: none; counter-reset: n; }
-ol.c li { counter-increment: n; font-size: 15px; line-height: 1.36; margin-bottom: 11px;
-          padding-left: 34px; position: relative; }
-ol.c li:before { content: counter(n); position: absolute; left: 0; top: 0; font-size: 19px;
-                 font-weight: 700; color: #2b4f72; }
-ol.c li b { font-weight: 700; }
-.credit { border-top: 0.8px solid #c9cdd2; padding-top: 10px; margin-top: 14px; font-size: 12.5px;
-          color: #374151; line-height: 1.45; }
-.credit b { color: #111; }
+/* ---- closing columns ---- */
+.twocol { display: flex; gap: 70px; margin-top: 22px; }
+.twocol h2 { font-size: 22px; margin-bottom: 12px; }
+.twocol ul { list-style: none; }
+.twocol li { font-size: 17px; line-height: 1.42; margin-bottom: 9px; padding-left: 22px; position: relative; }
+.twocol li:before { content: ""; position: absolute; left: 4px; top: 11px; width: 8px; height: 8px;
+                    border-radius: 50%; }
+.yes { flex: 1; }
+.yes h2 { color: #2F7348; }
+.yes li:before { background: #4C956C; }
+.no { flex: 1; }
+.no h2 { color: #C23B18; }
+.no li:before { background: #E4572E; }
 </style></head><body>
 
-<!-- ============================ 1. TITLE ============================ -->
+<!-- ============================== 1 cover ============================== -->
 <section class="slide">
-  <div class="tkicker">CSEE E6863 · Formal Verification · Final Presentation</div>
-  <h1 class="big">Formal Verification of a Custom Signed INT8<br>Dot-Product Accumulate Instruction in RISC-V</h1>
-  <div class="sub">Five properties, one custom instruction, two independent tools — what the proofs settle, and where they stop.</div>
-  <div class="meta-row" style="margin-top:26px">
-    <span><b>Yanxiang Zhu</b> (yz5479)</span>
-    <span><b>Zitong He</b> (zh2770)</span>
-    <span>Columbia University · Fall 2026</span>
+  <h1 class="cover-title">Formal Verification of a Custom Signed INT8<br>Dot-Product Accumulate Instruction in RISC-V</h1>
+  <div class="squig"></div>
+  <p class="cover-sub">five properties, two independent tools</p>
+  <p class="cover-meta">Yanxiang Zhu (yz5479) &nbsp;·&nbsp; Zitong He (zh2770) &nbsp;·&nbsp; Columbia University, CSEE E6863, Fall 2026</p>
+  <div class="cover-stats">
+    <span><b>2<sup>96</sup></b> operand triples, exhaustively</span>
+    <span><b>38 / 38</b> assertions proven on the CPU</span>
+    <span><b>10 / 10</b> mutations caught, against 6 / 10</span>
   </div>
-  <div class="tiles">
-    <div class="tile"><div class="num">2<sup>96</sup></div>
-      <div class="cap">operand triples covered exhaustively by the P1 miter</div></div>
-    <div class="tile"><div class="num">38 / 38</div>
-      <div class="cap">assertions proven on the integrated CPU (J18, JasperGold FPV)</div></div>
-    <div class="tile"><div class="num">10 / 10</div>
-      <div class="cap">real mutations caught by formal, against 6 / 10 by directed simulation</div></div>
-  </div>
-  <div class="plab" style="bottom:22px">Evidence archive: repository README · branch <span class="mono">v2.0-final_result</span></div>
   <div class="pnum">1</div>
 </section>
 
-<!-- ============================ 2. MOTIVATION ============================ -->
+<!-- ============================== 2 target ============================== -->
 <section class="slide">
-  <div class="kicker">Motivation and objective</div>
-  <h1 class="title">A silent wrong answer is the hard failure mode</h1>
-  <div class="hrule"></div>
-  <div class="body">
-    <div class="cols">
-      <div class="c45">
-        <p class="lead">DOTP is a custom-0 extension. It reads two packed register operands and the old
-          destination value, and writes one accumulated result back.</p>
-        <ul class="b">
-          <li>It touches every place a pipeline hazard can hide: <b>decode, ALU, writeback, forwarding, squash</b>.</li>
-          <li>A wrong result raises no exception and breaks no control flow. Only a golden reference or a proof catches it.</li>
-          <li>Simulation cannot enumerate the space: <span class="mono">2<sup>32</sup></span> instruction words and
-            <span class="mono">2<sup>96</sup></span> operand triples.</li>
-          <li>So the project asks five questions — one per boundary — and answers each with a tool that is
-            allowed to be loud when it is not sure.</li>
-        </ul>
-      </div>
-      <div class="c55">
-        <div class="card"><span class="id">P1</span><div class="q"><b>Arithmetic.</b> Does the datapath compute the specified sum for every operand triple?</div></div>
-        <div class="card"><span class="id">P2</span><div class="q"><b>Decode.</b> Does the decoder accept exactly the legal encoding — and nothing else?</div></div>
-        <div class="card"><span class="id">P3</span><div class="q"><b>Writeback.</b> Does the value reach the right register, and is <span class="mono">x0</span> never touched?</div></div>
-        <div class="card"><span class="id">P4</span><div class="q"><b>Dependencies.</b> Does every operand see the newest producer — including load-use and jump-link?</div></div>
-        <div class="card"><span class="id">P5</span><div class="q"><b>Completion.</b> Does an accepted DOTP eventually retire?</div></div>
-      </div>
-    </div>
-  </div>
-  <div class="takeaway">Each of the five is a place where the baseline RV32I core has no DOTP obligation yet — and where a proof, not a test, has to start.</div>
-  <div class="plab">CSEE E6863 · Final Presentation</div><div class="pnum">2</div>
+  <h1>The target: DOTP in a five-stage RV32I core</h1>
+  <p class="formula"><i>r<sub>d</sub>′ = r<sub>d</sub> + Σ<sub>i=0..3</sub> sext8(rs1<sub>i</sub>) · sext8(rs2<sub>i</sub>) &nbsp;mod 2<sup>32</sup></i>
+    <span class="enc">opcode 0001011 · funct3 000 · funct7 0000000</span></p>
+  <p class="lead">Each of P1–P5 attaches to one stage boundary, and each one is a place where the baseline core has no DOTP obligation yet.</p>
+  <div class="fig"><img src="../figures/fig_target.svg" alt="pipeline and property map"></div>
+  <div class="pnum">2</div>
 </section>
 
-<!-- ============================ 3. SPEC ============================ -->
+<!-- ============================== 3 P1 ============================== -->
 <section class="slide">
-  <div class="kicker">Instruction semantics and pipeline scope</div>
-  <h1 class="title">One instruction, five places it can go wrong</h1>
-  <div class="hrule"></div>
-  <div class="body">
-    <div class="cols">
-      <div class="c40">
-        <div class="fbox">
-          <div class="eq"><i>r</i><sub>d</sub>′ = ( <i>r</i><sub>d</sub> + Σ<sub><i>i</i>=0..3</sub> sext8(<i>rs1</i><sub><i>i</i></sub>) · sext8(<i>rs2</i><sub><i>i</i></sub>) ) mod 2<sup>32</sup></div>
-          <div class="enc">opcode 0001011  (custom-0)<br>funct3 000<br>funct7 0000000</div>
-        </div>
-        <p class="note">Four signed byte products accumulated into the old destination value. Executed in EX;
-          it adds no memory state and no new control transfer.</p>
-        <p class="note" style="margin-top:10px">Baseline: a five-stage RV32I core. Legacy instructions must stay unaffected —
-          that constraint is part of P2, not a side claim.</p>
-      </div>
-      <div class="c60">
-        <figure>
-          <img src="../figures/fig_pipeline.svg" alt="pipeline and property mapping">
-          <figcaption>Property map on the five-stage pipeline. P1 and P4 meet in EX, P2 in ID, P3 at WB, and P5 spans
-            the whole path from decode to retirement.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </div>
-  <div class="takeaway">The instruction is small; the obligation it creates is not — one encoding word, three operand paths, one retirement latency.</div>
-  <div class="plab">CSEE E6863 · Final Presentation</div><div class="pnum">3</div>
+  <h1><span class="p amber">P1</span>Arithmetic equivalence</h1>
+  <p class="lead">A combinational miter against an independent golden model. One proof covers every operand triple — no test can enumerate it.</p>
+  <div class="fig"><img src="../figures/fig_p1.svg" alt="dot-product datapath and miter"></div>
+  <p class="blurb">Depth 1 · <b>2<sup>96</sup></b> inputs · <span class="g">PASS in 1.0 s</span> locally, <span class="g">proven unbounded in 302.6 s</span> in JasperGold (<span class="mono">J01</span>) ·
+    sign-extension mutant on <span class="mono">0xFFFFFFFF</span> gives <span class="r">260099</span> instead of <span class="g">3</span>, caught at bound 1.</p>
+  <div class="pnum">3</div>
 </section>
 
-<!-- ============================ 4. METHODOLOGY ============================ -->
+<!-- ============================== 4 P2 ============================== -->
 <section class="slide">
-  <div class="kicker">Verification methodology</div>
-  <h1 class="title">Two tools, one decomposition</h1>
-  <div class="hrule"></div>
-  <div class="body">
-    <div class="cols">
-      <div class="c40">
-        <ul class="b">
-          <li><b>JasperGold FPV</b> (Cadence 2024.06p002, lab). Unbounded proofs, covers, counterexample
-            waveforms. The claims we report come from here.</li>
-          <li><b>Yosys / SymbiYosys / Bitwuzla</b> (local). Every claim is mirrored and re-run, plus a mutation
-            campaign and a simulation cross-check. Never reported as a JasperGold result.</li>
-          <li><b>Monitor equivalence.</b> The harness observes a copy of the core with explicit monitor ports;
-            that copy is proven equivalent to the shipping RTL.</li>
-        </ul>
-        <div class="callout sage">
-          <div class="lab">Equivalence, not assumption</div>
-          <p><span class="mono">equiv_simple -seq 5; equiv_induct -seq 5</span> proves
-            <b>1171 / 1171</b> <span class="mono">$equiv</span> cells, 0 unproven.</p>
-        </div>
-      </div>
-      <div class="c60">
-        <figure>
-          <img src="../figures/fig_workflow.svg" alt="verification workflow">
-          <figcaption>Each property exists once as a specification, and twice as a run — once in the lab tool,
-            once locally — in the same evidence ledger.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </div>
-  <div class="takeaway">Decomposition was not a style choice: the monolithic attempt reached 9 / 13 with four properties undetermined at the 120 s limit (J13); split by stage it becomes 18 / 18 (J14) and 21 / 21 (J15).</div>
-  <div class="plab">CSEE E6863 · Final Presentation</div><div class="pnum">4</div>
+  <h1><span class="p">P2</span>Decoding and isolation</h1>
+  <p class="lead">The decoder compared <span class="mono">funct3</span> and never <span class="mono">funct7</span> — so any instruction word with <span class="mono">funct3 = 000</span> selected DOTP.</p>
+  <div class="fig"><img src="../figures/fig_p2.svg" alt="instruction word and witnesses"></div>
+  <p class="blurb">JasperGold decoder contract: <span class="r">J17 4 / 7</span> → <span class="g">J17_FIX 7 / 7</span> after the AND-guard ·
+    isolation (J09) could never catch this: it deliberately excludes custom-0.</p>
+  <div class="pnum">4</div>
 </section>
 
-<!-- ============================ 5. P1 ============================ -->
+<!-- ============================== 5 P3 ============================== -->
 <section class="slide">
-  <div class="kicker">P1 · arithmetic equivalence</div>
-  <h1 class="title">An exhaustive check that fits in a second</h1>
-  <div class="hrule"></div>
-  <div class="body">
-    <div class="cols">
-      <div class="c48">
-        <p class="lead">A combinational miter compares the DOTP ALU against an independent golden model. Inputs
-          <span class="mono">a</span>, <span class="mono">b</span> and <span class="mono">acc</span> are free
-          32-bit symbols; the assertion is <span class="mono">rdut == rgold</span>.</p>
-        <table style="margin-top:14px">
-          <tr><th>Run</th><th>Tool</th><th class="n">Result</th><th class="n">Time</th></tr>
-          <tr class="hl"><td>P1 miter, depth 1 (prove)</td><td>SBY / Bitwuzla</td><td class="n">PASS, 2/2 covers</td><td class="n">1.0 s</td></tr>
-          <tr class="hl"><td>J01</td><td>JasperGold</td><td class="n">proven, unbounded, 4/4 covers</td><td class="n">302.6 s</td></tr>
-          <tr><td>J02 signedness mutant</td><td>JasperGold</td><td class="n">CEX at bound 1</td><td class="n">—</td></tr>
-        </table>
-        <p class="small" style="margin-top:8px">The same property, roughly 300× apart in wall time: the industrial tool pays above all
-          for the unbounded proof and its abstraction bookkeeping.</p>
-      </div>
-      <div class="c52">
-        <div class="callout navy">
-          <div class="lab">Why depth 1 is enough</div>
-          <p>The block is combinational, so a depth-1 proof ranges over <b>all 2<sup>96</sup></b> operand triples.
-            It is a complete proof for the modeled inputs, not a bounded sample.</p>
-        </div>
-        <div class="callout rust" style="margin-top:14px">
-          <div class="lab">Mutation: sign extension replaced by zero extension</div>
-          <p class="mono" style="margin-bottom:6px">a = b = 0xFFFFFFFF, acc = 0xFFFFFFFF</p>
-          <p>Correct signed lanes give <b>3</b>; the mutant treats 0xFF as 255 and gives <b>260099</b>.
-            Both tools reject it — Jasper at bound 1, SymbiYosys at depth 1.</p>
-        </div>
-        <div class="callout" style="margin-top:14px">
-          <div class="lab">What it does not say</div>
-          <p>The proof covers the ALU as modeled. It says nothing about how operands reach the ALU — that is P4.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="takeaway">Arithmetic is the one property where formal does not merely help: it replaces exhaustive simulation entirely.</div>
-  <div class="plab">CSEE E6863 · Final Presentation</div><div class="pnum">5</div>
+  <h1><span class="p purple">P3</span>Writeback, x0 and squash</h1>
+  <p class="lead">A four-deep, instruction-tagged ghost: the tag travels with the instruction, so a writeback can only be credited to the instruction it belongs to.</p>
+  <div class="fig"><img src="../figures/fig_p3.svg" alt="instruction-tagged ghost"></div>
+  <p class="blurb">JasperGold <span class="mono">J16</span> register file 66 / 66 · integrated <span class="mono">J18</span> 38 / 38 (two vacuously true, reported as such) · local ghost BMC depth 12 and 16, <span class="g">6 / 6 PASS</span>.</p>
+  <div class="pnum">5</div>
 </section>
 
-<!-- ============================ 6. P2 ============================ -->
+<!-- ============================== 6 P4 ============================== -->
 <section class="slide">
-  <div class="kicker">P2 · decoder correctness</div>
-  <h1 class="title">The decoder checked funct3 and forgot funct7</h1>
-  <div class="hrule"></div>
-  <div class="body">
-    <div class="cols">
-      <div class="c52">
-        <div class="stage-box bad">
-          <div class="lbl">Before — original decoder</div>
-          <div class="mono">opcode == 0001011 &amp;&amp; funct3 == 000 &nbsp;→&nbsp; DOTP</div>
-          <div class="small" style="margin-top:5px">funct7 is never examined: <span class="mono">0x0200000B</span> (funct7 = 1) still selects DOTP.</div>
-        </div>
-        <div class="arrowdown">↓</div>
-        <div class="stage-box">
-          <div class="lbl">After — repaired decoder</div>
-          <div class="mono">opcode == 0001011 &amp;&amp; funct3 == 000 &amp;&amp; funct7 == 0000000 &nbsp;→&nbsp; DOTP</div>
-        </div>
-        <div class="callout rust" style="margin-top:12px">
-          <div class="lab">Witnesses</div>
-          <p class="mono" style="line-height:1.6">0x4200500B &nbsp;funct3 = 101 (local)<br>
-            0x0200000B &nbsp;funct7 = 1 (local)<br>
-            0xE1080F8B &nbsp;funct3 = 0, funct7 = 112 (Jasper)</p>
-        </div>
-      </div>
-      <div class="c48">
-        <table>
-          <tr><th>Run</th><th>Scope</th><th class="n">Proven</th></tr>
-          <tr><td>J04</td><td>original decoder</td><td class="n">1 / 3 &nbsp; +2 CEX</td></tr>
-          <tr><td>J06</td><td>partial repair (funct3 only)</td><td class="n">2 / 3</td></tr>
-          <tr><td>J07</td><td>full candidate</td><td class="n">3 / 3</td></tr>
-          <tr><td>J09</td><td>legacy isolation</td><td class="n">2 / 2</td></tr>
-          <tr class="hl"><td>J17</td><td>decoder contract, before</td><td class="n">4 / 7</td></tr>
-          <tr class="hl"><td>J17_FIX</td><td>decoder contract, after</td><td class="n">7 / 7</td></tr>
-        </table>
-        <div class="callout" style="margin-top:14px">
-          <div class="lab">Isolation could not have found this</div>
-          <p>The legacy-isolation check deliberately exempts custom-0, so an over-accepting custom-0 word passes
-            it. Only a property that pins the legal tuple catches the defect.</p>
-        </div>
-        <p class="small" style="margin-top:10px">The fix changes hardware decoding, not assumptions: illegal words
-          remain reachable as cover targets.</p>
-      </div>
-    </div>
-  </div>
-  <div class="takeaway">The repair is one AND-guard. Finding it needed a contract written independently of the decoder.</div>
-  <div class="plab">CSEE E6863 · Final Presentation</div><div class="pnum">6</div>
+  <h1><span class="p teal">P4</span>Dependencies and forwarding</h1>
+  <p class="lead">Every operand must come from the newest producer. Checking that is what surfaced the jump-link bug <b>S2</b>.</p>
+  <div class="fig"><img src="../figures/fig_p4.svg" alt="forwarding with S2 counterexample values"></div>
+  <p class="blurb"><span class="r">S2</span> rs2 bypass had no jump branch, so the branch target leaked in — cex step 5, reproduced then fixed · <span class="r">S3</span> a stall bubble cleared only the control fields — reproduced then fixed · <span class="g">J12 8 / 10 → 10 / 10</span>.</p>
+  <div class="pnum">6</div>
 </section>
 
-<!-- ============================ 7. P3/P4 ============================ -->
+<!-- ============================== 7 P5 ============================== -->
 <section class="slide">
-  <div class="kicker">P3 / P4 · writeback, forwarding and dependencies</div>
-  <h1 class="title">Follow the instruction, not the register number</h1>
-  <div class="hrule"></div>
-  <div class="body">
-    <figure>
-      <img src="../figures/fig_ghost.svg" alt="instruction-tagged ghost monitor">
-    </figure>
-    <div class="cols" style="margin-top:14px">
-      <div class="c48">
-        <h3 class="sub">P3 — identity and quiescence</h3>
-        <ul class="b">
-          <li>The writeback address and value belong to the staying instruction's own <span class="mono">rd</span>.</li>
-          <li>A squashed instruction is replaced by <span class="mono">addi x0,x0,0</span> and never writes a real register.</li>
-          <li><span class="mono">x0</span> is protected at its three read muxes and at the write gate <span class="mono">we &amp;&amp; rd != 0</span>.</li>
-        </ul>
-      </div>
-      <div class="c52">
-        <h3 class="sub rustc">P4 — and the one baseline defect it exposed</h3>
-        <p class="note"><b>S2 jump-link forwarding.</b> The rs2 bypass returned the branch target
-          (<span class="mono">0xc</span>) where <span class="mono">PC+4</span> (<span class="mono">0x8</span>) was
-          required. Not a DOTP bug — a pre-existing defect P4 had to get past.<br>
-          <b>S3 stall bubble.</b> A stall cleared only the nine control fields; the ID/EX datapath kept the
-          previous instruction. <b>forward_mem</b> also ignored <span class="mono">REG_WRITE</span>.</p>
-        <p class="small" style="margin-top:6px">J14 18 / 18 · J15 21 / 21 · J18 38 / 38 on the integrated CPU.</p>
-      </div>
-    </div>
-  </div>
-  <div class="takeaway">The tag, not the register number, is what makes the ghost an assertion about an instruction rather than a coincidence of addresses.</div>
-  <div class="plab">CSEE E6863 · Final Presentation</div><div class="pnum">7</div>
+  <h1><span class="p teal">P5</span>Completion</h1>
+  <p class="lead">Every accepted DOTP writes back three cycles later — proven. Direct liveness, <span class="mono">s_eventually</span>, stayed undetermined at the 120 s limit.</p>
+  <div class="fig"><img src="../figures/fig_p5.svg" alt="completion timeline and liveness"></div>
+  <p class="blurb">JasperGold <span class="mono">J18</span> <span class="g">p5_bounded_completion</span> proven · <span class="mono">J19</span> <span class="r">no unbounded liveness proof</span> — the 64-cycle bound is a search limit, not a proof.</p>
+  <div class="pnum">7</div>
 </section>
 
-<!-- ============================ 8. P5 + FORMAL VS SIM ============================ -->
+<!-- ============================== 8 two tools ============================== -->
 <section class="slide">
-  <div class="kicker">P5 · completion, and what formal does better</div>
-  <h1 class="title">Bounded progress is provable; liveness was not</h1>
-  <div class="hrule"></div>
-  <div class="body">
-    <div class="cols">
-      <div class="c52">
-        <div class="callout navy">
-          <div class="lab">Proven — bounded response (J18)</div>
-          <p class="mono">accept_dotp |-> ##3 (g_wb_valid &amp;&amp; MEM_WB_REG_WRITE)</p>
-          <p style="margin-top:5px">Every accepted DOTP writes back within three cycles, to its own rd.</p>
-        </div>
-        <div class="callout rust" style="margin-top:12px">
-          <div class="lab">Attempted — direct liveness (J19)</div>
-          <p><span class="mono">s_eventually (g_wb_valid &amp;&amp; MEM_WB_REG_WRITE)</span> stayed
-            <b>undetermined</b> at the 120 s limit; the 64-cycle bound is a search limit, not a proof.</p>
-        </div>
-        <div class="callout sage" style="margin-top:12px">
-          <div class="lab">Local mirror — instruction-tagged ghost</div>
-          <p>BMC depths 12 and 16, G_P3 and G_P5: <b>6 / 6 PASS</b>. Bounded, in a symbolic-ROM model.</p>
-        </div>
-      </div>
-      <div class="c48">
-        <figure>
-          <img src="../figures/fig_mutation.png" alt="formal vs simulation mutation detection">
-          <figcaption>Same 12 candidate modifications, judged by the P1/P2 formal miters and by a
-            108-instruction directed test.</figcaption>
-        </figure>
-        <p class="small" style="margin-top:2px">Simulation missed four: 16-bit truncation, illegal write-enable
-          default, register-field swap, spurious load. The register swap is invisible to any functional test —
-          the dot product is commutative — and is caught only by the control-tuple property.</p>
-      </div>
-    </div>
-  </div>
-  <div class="takeaway">Formal reaches faults a directed test cannot; it still does not hand you liveness for free.</div>
-  <div class="plab">CSEE E6863 · Final Presentation</div><div class="pnum">8</div>
+  <h1>Two tools, one claim each</h1>
+  <p class="lead">Same property, two independent runs. JasperGold gives the unbounded proof and counterexample waveforms; the local mirror is re-runnable and hosts the mutation campaign.</p>
+  <table class="cmp">
+    <thead>
+      <tr>
+        <th></th>
+        <th>JasperGold FPV 2024.06p002<span>computer lab · unbounded proofs, covers, CEX</span></th>
+        <th>Yosys + SymbiYosys<span>local mirror · re-runnable, mutations, simulation</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="prop">P1</td>
+          <td>J01 <b>proven, unbounded</b> · 4 / 4 covers · 302.6 s</td>
+          <td>miter <b>PASS depth 1</b> · 2 / 2 covers · 1.0 s</td></tr>
+      <tr><td class="prop">P2</td>
+          <td>J17 <b>4 / 7</b> → J17_FIX <b>7 / 7</b></td>
+          <td>encoding repaired; five decoder claims <b>all PASS</b></td></tr>
+      <tr><td class="prop">P3</td>
+          <td>J16 register file <b>66 / 66</b> · J18 identity, x0, squash</td>
+          <td>tagged ghost <b>PASS</b> depth 12 / 16 · flush 7 / 7 covers</td></tr>
+      <tr><td class="prop">P4</td>
+          <td>J12 <b>8 / 10</b> → J12_FIX <b>10 / 10</b> · J18</td>
+          <td>S2 and S3 <b>FAIL</b> before fix → <b>PASS</b> after</td></tr>
+      <tr><td class="prop">P5</td>
+          <td>J18 <b>3-cycle response proven</b> · J19 undetermined</td>
+          <td>ghost <b>6 / 6 PASS</b>, depth 12 and 16</td></tr>
+    </tbody>
+  </table>
+  <p class="blurb">Where the two disagree, the difference is stated and the bound is named. No number produced locally is ever reported as a JasperGold result.</p>
+  <div class="pnum">8</div>
 </section>
 
-<!-- ============================ 9. RESULTS + LIMITS ============================ -->
+<!-- ============================== 9 mutations ============================== -->
 <section class="slide">
-  <div class="kicker">Final integrated results</div>
-  <h1 class="title">What is proven, and what the proof does not cover</h1>
-  <div class="hrule"></div>
-  <div class="body">
-    <div class="cols">
-      <div class="c50">
-        <table>
-          <tr><th>Run</th><th>Scope</th><th class="n">Result</th></tr>
-          <tr><td>J01</td><td>P1 arithmetic</td><td class="n">1 / 1 · unbounded</td></tr>
-          <tr><td>J17_FIX</td><td>P2 decoder contract</td><td class="n">7 / 7</td></tr>
-          <tr><td>J16</td><td>P3 register file</td><td class="n">66 / 66 · 3.2 s</td></tr>
-          <tr class="hl"><td>J18</td><td>P3 / P4 / P5 integrated CPU</td><td class="n">38 / 38 · 66/71 covers</td></tr>
-          <tr><td>J14 · J15</td><td>compositional P3/P5</td><td class="n">18 / 18 · 21 / 21</td></tr>
-          <tr class="eq"><td>J19</td><td>P5 direct liveness</td><td class="n">undetermined</td></tr>
-        </table>
-        <p class="small" style="margin-top:10px">J18: 50.3 s wall time, 120 s limit, two assertions vacuous
-          (unreachable antecedent) and reported as such — not counted as evidence.</p>
-      </div>
-      <div class="c50">
-        <div class="callout sage">
-          <div class="lab">Standing</div>
-          <p>P1 unbounded equivalence · P2 legal-tuple contract on the repaired decoder · P3 writeback identity,
-            <span class="mono">x0</span> and squash · P4 forwarding and operand capture · P5 bounded 3-cycle
-            completion · monitor copy equivalent to the shipping core (1171 / 1171).</p>
-        </div>
-        <div class="callout rust" style="margin-top:12px">
-          <div class="lab">Not proven</div>
-          <p>Unbounded liveness · an end-to-end architectural refinement proof of the whole ISA · equivalence of
-            the local S3 revision with the J18 source · anything outside the symbolic-ROM, free-clock,
-            reset-gated model.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="takeaway">A pass is only as strong as the property, the bound, and the model behind it — so this deck states all three.</div>
-  <div class="plab">CSEE E6863 · Final Presentation</div><div class="pnum">9</div>
+  <h1>What formal verification buys — and does not</h1>
+  <p class="lead">Same 12 mutants, same program under test: 10 real faults, 2 genuinely equivalent.</p>
+  <div class="fig"><img src="../figures/fig_mutation.svg" alt="mutation matrix"></div>
+  <p class="blurb">The directed test missed four, including the register-field swap that <b>no functional test can see</b> — the dot product is commutative; only the control-tuple property catches it. Still bounded: no unbounded liveness, no end-to-end ISA refinement.</p>
+  <div class="pnum">9</div>
 </section>
 
-<!-- ============================ 10. CONCLUSION ============================ -->
+<!-- ============================== 10 closing ============================== -->
 <section class="slide">
-  <div class="kicker">Conclusion</div>
-  <h1 class="title">Four practices that carried the verification</h1>
-  <div class="hrule"></div>
-  <div class="body">
-    <ol class="c">
-      <li><b>Write the specification before the property.</b> The legal encoding is an independent artifact, not read
-        back from the decoder — that is what exposed the missing funct7 guard.</li>
-      <li><b>Compose small blocks, then state the bound.</b> Monolithic 9 / 13 gave way to 18 / 18, 21 / 21 and
-        38 / 38; every bounded result names its depth and its model.</li>
-      <li><b>A counterexample is a bug report.</b> S1, S2 and S3 each came from a trace, were reproduced first, and
-        were then fixed behind a define that regenerates the failure.</li>
-      <li><b>Say what is not proven.</b> Bounded completion is not liveness, and an integrated pass is not an ISA
-        refinement proof.</li>
-    </ol>
-    <div class="credit">
-      <b>Team contributions.</b> Yanxiang Zhu — local SymbiYosys flow, harnesses, mutation campaign, RTL repairs.
-      Zitong He — JasperGold lab proofs, SVA checkers, counterexample analysis. Both: specification, ledger, report.<br>
-      <b>AI usage.</b> AI assistants supported harness drafting and language editing under the team's direction;
-      every verdict on these slides comes from an archived tool run and was checked by hand.
+  <h1>Where the project stands</h1>
+  <div class="twocol">
+    <div class="yes">
+      <h2>Proven</h2>
+      <ul>
+        <li>P1 arithmetic equivalence, unbounded</li>
+        <li>P2 decoding contract, 7 / 7 on the repaired decoder</li>
+        <li>P3 writeback identity, x0, squash — J18 38 / 38</li>
+        <li>P4 forwarding and operand capture</li>
+        <li>P5 bounded: writeback three cycles after accept</li>
+        <li>monitor copy equivalent to the shipping core, 1171 / 1171</li>
+      </ul>
+    </div>
+    <div class="no">
+      <h2>Not proven</h2>
+      <ul>
+        <li>unbounded liveness (J19 undetermined)</li>
+        <li>whole-ISA refinement of the core</li>
+        <li>the local S3 revision against the J18 source</li>
+        <li>anything outside the free-clock, symbolic-ROM, reset-gated model</li>
+      </ul>
     </div>
   </div>
-  <div class="takeaway">Thank you — questions welcome.</div>
-  <div class="plab">CSEE E6863 · Final Presentation</div><div class="pnum">10</div>
+  <div class="pnum">10</div>
 </section>
 
 </body></html>
